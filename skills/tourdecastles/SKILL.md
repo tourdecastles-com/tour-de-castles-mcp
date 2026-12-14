@@ -24,6 +24,7 @@ license: MIT
 metadata:
   skill-url: "https://tourdecastles.com/skill.md"
   documentation-url: "https://tourdecastles.com/for-agents/"
+  repository-url: "https://github.com/tourdecastles-com/tour-de-castles-mcp"
   package-url: "https://tourdecastles.com/tourdecastles.skill"
   author: tourdecastles
   version: "1.2.1"
@@ -146,6 +147,7 @@ whose schema, price or availability may change:
 - https://tourdecastles.com/for-agents/ (human-readable)
 - https://tourdecastles.com/AGENTS.md (operating instructions)
 - https://tourdecastles.com/llms.txt (compact context)
+- https://github.com/tourdecastles-com/tour-de-castles-mcp (official MCP and Agent Skill repository)
 - https://tourdecastles.com/.well-known/mcp/server-card.json
 - https://tourdecastles.com/robots.txt (crawler policy)
 
