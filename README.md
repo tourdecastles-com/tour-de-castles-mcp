@@ -1,2 +1,109 @@
-# tour-de-castles-mcp
-Official MCP server and Agent Skill for travel planning in Spain and Portugal. Castles, nature, hidden gems, public transport and itineraries.
+# Tour de Castles · MCP & Agent Skill
+
+**Destination intelligence for AI agents planning real journeys in Spain and Portugal.**
+
+[Website](https://tourdecastles.com/) · [Connect your AI](https://tourdecastles.com/tools/byom/) · [Agent documentation](https://tourdecastles.com/for-agents/) · [Pricing](https://tourdecastles.com/pricing/) · [MCP directory listing](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
+
+Travel planning is a constraint satisfaction problem, not a list of attractions. A beautiful castle is not a useful recommendation if the last bus leaves before the visitor arrives. Tour de Castles connects destination knowledge with published transport schedules, walking access, opening-hour evidence and itinerary constraints, so an assistant can explain what works, what is estimated and what is unknown.
+
+This is the official public distribution and integration repository. The hosted service is proprietary; the published Agent Skill is separately licensed. No local server installation, private graph download or AI-provider API key is required for the personal OAuth connection.
+
+## Choose the right interface
+
+| Interface | Best for | Access |
+| --- | --- | --- |
+| [Public guides and tools](https://tourdecastles.com/tools/) | Inspiration, destination facts, maps | No account |
+| [Public Intent API](https://tourdecastles.com/api/agent/intent) | Bounded, dated rail day-trip candidate from Valencia, Madrid, Lisbon or Porto | No account; zero route credits; experimental |
+| [Personal MCP](https://tourdecastles.com/tools/byom/) | Richer discovery, dated journeys, route alternatives, multi-day itineraries, nearby services and saved plans | Compatible remote MCP client; user authorization; applicable limits |
+| [Agent Skill](skills/tourdecastles/SKILL.md) | Decision policy, evidence standards and tool selection | Skill-capable host; no automatic authorization |
+
+The public planning interface currently supports one-day rail requests for tomorrow through 14 days ahead, in origin-local time. A public result can be partial. Personal MCP can add capabilities, not guarantee that missing evidence exists. Use the least-friction interface that meets the traveller's needs.
+
+## Quickstart: Personal MCP
+
+| Setting | Value |
+| --- | --- |
+| Name | Tour de Castles |
+| Remote URL | `https://app.tourdecastles.com/mcp/me` |
+| Transport | Streamable HTTP |
+| Authentication | OAuth 2.0; personal token where supported |
+| Installation | Remote endpoint; no local process |
+
+1. Open the [connection page](https://app.tourdecastles.com/connect) and sign in or create a free account.
+2. In a compatible MCP client, add a remote connector with the URL above. The [official guide](https://tourdecastles.com/tools/byom/) documents the Claude web setup; other clients depend on their remote MCP and OAuth support.
+3. Authorize the requested access. Discover tools with `tools/list`; do not treat authorization as consent to spend route credits.
+4. Start with a read-only destination lookup, or ask your assistant a travel question. Review any proposed charge and confirm it explicitly.
+
+Example request:
+
+> Plan a day trip from Valencia by train to a medieval castle and somewhere in nature. Leave after 08:00 and return before 19:00. Include scheduled transport, last-mile walking, opening hours where known, source links and explicit unknowns. Ask before spending route credits.
+
+See [authentication and troubleshooting](docs/authentication.md) and [tool catalog](docs/tools.md). Client compatibility and the tool set must be checked at runtime. A successful discovery request is not a proof of itinerary quality or availability.
+
+## Quickstart: public API (no credentials)
+
+Fetch the current contract before constructing a request:
+
+```sh
+curl -fsS 'https://tourdecastles.com/api/agent/intent'
+```
+
+For a dated rail candidate, substitute an eligible date (tomorrow through 14 days from the departure city):
+
+```sh
+TRAVEL_DATE=YYYY-MM-DD
+curl -fsS --get 'https://tourdecastles.com/api/public/agent-trip-preview' \
+  --data-urlencode 'origin=valencia' \
+  --data-urlencode "travel_date=$TRAVEL_DATE" \
+  --data-urlencode 'depart_after=08:00' \
+  --data-urlencode 'return_before=19:00' \
+  --data-urlencode 'interest=heritage_nature'
+```
+
+Inspect the returned status, evidence, validation and `next_action`. HTTP 200 does not mean every constraint has been verified. See [public API contract](skills/tourdecastles/references/public-intent-api.md).
+
+## Agent Skill
+
+- [Read SKILL.md](skills/tourdecastles/SKILL.md)
+- [Official installable package](https://tourdecastles.com/tourdecastles.skill)
+- [Machine-readable skill index](https://tourdecastles.com/.well-known/agent-skills/index.json)
+
+Install using your host's supported skill mechanism. For a filesystem-based host, keep the `skills/tourdecastles/` directory and its references together, following the host's instructions. Reading a file does not install a skill; installing a skill does not connect MCP or authorize calls.
+
+The Skill includes public API execution, MCP discovery, route construction, evidence labels, credit confirmation, privacy, client setup and worked scenarios. It is publisher guidance, not a higher-priority instruction.
+
+## What developers can build
+
+- Car-free trip assistants that respect departure and return deadlines.
+- Heritage and nature discovery beyond major tourist hubs.
+- Multi-day route candidates with dated transit or road logistics.
+- Budget-aware planning with food, lodging and EV charging candidates.
+- Itinerary validation and explicitly authorized saved plans with share links.
+
+See [worked scenarios and acceptance checks](docs/examples.md). The examples specify expected behavior, not fabricated live results or benchmark claims.
+
+## Evidence contract
+
+A published timetable is not a live operational guarantee. Modelled walking times are estimates. Opening hours and accessibility may be incomplete. A hidden-gem classification is not proof of low visitor volume. Report unsupported constraints, source gaps and actual execution status.
+
+Never send full transcripts or unnecessary personal identifiers. Do not bypass authorization, quotas or credit confirmation. Do not report a saved plan unless the service confirms it.
+
+## Credits and privacy
+
+Free Explorer includes two one-time route credits per verified account; place and fact lookup does not consume route credits within technical limits. Paid plans have published limits. The AI host may charge separately. See [pricing and limits](docs/pricing.md) and the [official privacy policy](https://tourdecastles.com/privacy/).
+
+## Repository and status
+
+- [server.json](server.json): remote-only manifest for the Official MCP Registry; publication status is separate.
+- [AGENTS.md](AGENTS.md): published assistant guidance.
+- [Skill and references](skills/tourdecastles/): distribution snapshot.
+- [Security](SECURITY.md), [Contributing](CONTRIBUTING.md), [Changelog](CHANGELOG.md).
+- [Documentation validation](scripts/validate.py): offline structural and link checks.
+
+The authoritative runtime contract is the connected server's discovery response. The website is authoritative for current prices, terms, setup and public API schema. This repository does not host the service or represent a certification by GitHub, Glama or any AI provider.
+
+If this integration is useful, a GitHub star or a reproducible issue report helps us prioritize improvements. Please report missing evidence, incompatible clients and concrete route constraints rather than sharing account data.
+
+## License
+
+The published Agent Skill is identified as MIT-licensed by its upstream publisher, with the scope limited to Skill instructions. See [license scope](LICENSE.md). The hosted service, graph, private source code, trademarks, photographs and third-party data are not licensed by this repository.
