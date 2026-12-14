@@ -2,6 +2,8 @@
 
 **Destination intelligence for AI agents planning real journeys in Spain and Portugal.**
 
+[![Tour de Castles MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles/badges/score.svg)](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
+
 [Website](https://tourdecastles.com/) · [Connect your AI](https://tourdecastles.com/tools/byom/) · [Agent documentation](https://tourdecastles.com/for-agents/) · [Pricing](https://tourdecastles.com/pricing/) · [MCP directory listing](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
 
 Travel planning is a constraint satisfaction problem, not a list of attractions. A beautiful castle is not a useful recommendation if the last bus leaves before the visitor arrives. Tour de Castles connects destination knowledge with published transport schedules, walking access, opening-hour evidence and itinerary constraints, so an assistant can explain what works, what is estimated and what is unknown.
