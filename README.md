@@ -4,6 +4,9 @@
 
 [![Tour de Castles MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles/badges/score.svg)](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
 [![AllMCPs](https://allmcps.com/api/badge/tour-de-castles)](https://allmcps.com/mcp/tour-de-castles?verify=c0eb0860-7d55-406b-bf38-36ad1b585b79)
+<a href="https://weverlabs.com/directory/"><img src="https://weverlabs.com/favicon.svg" width="24" height="24" alt="" /> Listed on Wever Labs Agent Directory</a>
+[![Listed in ToolIndex](https://toolindex.org/badges/tour-de-castles-ada3036e.svg)](https://toolindex.org/tools/tour-de-castles-ada3036e/)
+<a href="https://toolradar.com/tools/tour-de-castles"><img src="https://toolradar.com/api/badge/tour-de-castles?type=review&amp;style=light&amp;shape=crest&amp;v=5" width="90" height="90" alt="Tour de Castles on Toolradar" /></a>
 
 [Website](https://tourdecastles.com/) · [Connect your AI](https://tourdecastles.com/tools/byom/) · [Agent documentation](https://tourdecastles.com/for-agents/) · [Pricing](https://tourdecastles.com/pricing/) · [MCP directory listing](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
 
