@@ -43,6 +43,20 @@ See Perplexity's [custom plugin import guide](https://www.perplexity.ai/help-cen
 
 The Skill retains the public-first Next Best Action policy and explicit confirmation before chargeable planning. For other hosts, check their plugin and remote MCP compatibility; the separate Skill and MCP installation paths below remain supported.
 
+## Quickstart: Grok and Grok Build
+
+This package targets the Agent Plugins 1.0.0 schemas documented by [Grok Build](https://docs.grok.com/build/agents-window/reference/plugins). It bundles the same Skill and Personal MCP configuration as the Perplexity package. The public plugin components are MIT-licensed; the remote service remains hosted and proprietary.
+
+To test the connector in Grok:
+
+1. Open [Grok Connectors](https://grok.com/connectors), choose **New Connector** → **Custom**, and enter `https://app.tourdecastles.com/mcp/me`.
+2. Authenticate with your Tour de Castles account using OAuth. For an organization account, an administrator may need to provision the connector first.
+3. Check that the connector is connected and its tools are discoverable.
+4. In Grok, ask: **“Use Tour de Castles to find three lesser-known heritage and nature places near Xàtiva in Spain. Provide sources and clearly identify unknowns. Do not spend itinerary credits or save a plan.”**
+5. Confirm that a Tour de Castles read-only tool was actually called; a plain web answer does not establish a working MCP connection.
+
+For Grok Build, see the [plugin installation and publishing documentation](https://docs.grok.com/build/agents-window/plugins). The repository can be used for marketplace review; installing a package is separate from OAuth, runtime tool discovery, and marketplace approval. Personal MCP access is subject to account and plan limits. The plugin itself is free to install; the hosted service's pricing and consent rules remain unchanged.
+
 ## Quickstart: Personal MCP
 
 | Setting | Value |
@@ -132,4 +146,4 @@ If this integration is useful, a GitHub star or a reproducible issue report help
 
 ## License
 
-The published Agent Skill is identified as MIT-licensed by its upstream publisher, with the scope limited to Skill instructions. See [license scope](LICENSE.md). The hosted service, graph, private source code, trademarks, photographs and third-party data are not licensed by this repository.
+The portable plugin manifests and Agent Skill instructions are MIT-licensed; see [license scope](LICENSE.md). The hosted service, graph, private source code, trademarks, photographs and third-party data are not licensed by this repository.

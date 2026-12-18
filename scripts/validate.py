@@ -10,13 +10,24 @@ assert manifest["name"] == "com.tourdecastles.app/tour-de-castles"
 assert len(manifest["description"]) <= 100
 assert manifest["remotes"] == [{"type": "streamable-http", "url": "https://app.tourdecastles.com/mcp/me"}]
 plugin = json.loads((ROOT / "plugin.json").read_text())
+schema_base = "https://agent-plugins.org/schemas/1.0.0/"
+assert plugin["$schema"] == schema_base + "plugin.schema.json"
 assert plugin["name"] == "tour-de-castles"
+assert re.fullmatch(r"[a-z0-9]+(?:[.-][a-z0-9]+)*", plugin["name"])
+assert re.fullmatch(r"\d+\.\d+\.\d+", plugin["version"])
 assert isinstance(plugin["description"], str) and 0 < len(plugin["description"]) <= 1024
-assert set(plugin) == {"name", "description"}
+assert plugin["license"] == "MIT"
+assert plugin["repository"] == manifest["repository"]["url"]
+assert set(plugin) == {"$schema", "name", "version", "description", "author",
+                       "homepage", "repository", "license", "keywords"}
+assert set(plugin["author"]) == {"name", "email", "url"}
+assert all(isinstance(value, str) for value in plugin["author"].values())
+assert all(isinstance(keyword, str) for keyword in plugin["keywords"])
 connector = json.loads((ROOT / "mcp.json").read_text())
 # Exact equality ensures one remote server, matching the registry manifest,
 # with no fixed headers, embedded credentials or unresolved placeholders.
-assert connector == {"mcpServers": {plugin["name"]: manifest["remotes"][0]}}
+assert connector == {"$schema": schema_base + "mcp.schema.json",
+                     "mcpServers": {plugin["name"]: manifest["remotes"][0]}}
 package_files = [
     path for path in ROOT.rglob("*")
     if path.is_file() and ".git" not in path.relative_to(ROOT).parts

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-18 - Agent Plugin 1.0.1
+
+- Pin both portable manifests to Agent Plugins 1.0.0 for Grok Build compatibility.
+- Add publisher metadata, package version, and narrowly scoped MIT license for the installable components.
+- Document custom Grok connector setup and a read-only runtime smoke test.
+- Keep OAuth, remote endpoint, Skill behavior, pricing, and hosted service unchanged. Marketplace review and client runtime testing are separate checks.
+
 ## 2026-12-18 - Agent Plugin distribution
 
 - Added root plugin and MCP manifests for importing the existing Agent Skill and Personal MCP together into Perplexity Computer.
