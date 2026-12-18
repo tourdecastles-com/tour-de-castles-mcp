@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tour-de-castles": {
+      "type": "streamable-http",
+      "url": "https://app.tourdecastles.com/mcp/me"
+    }
+  }
+}

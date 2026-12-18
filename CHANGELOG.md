@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-18 - Agent Plugin distribution
+
+- Added root plugin and MCP manifests for importing the existing Agent Skill and Personal MCP together into Perplexity Computer.
+- Documented GitHub import, separate OAuth authorization and a read-only smoke test.
+- Extended offline checks to cover the plugin package, credential-free MCP configuration and import size limits. No hosted service or Skill behavior changes.
+- Perplexity catalog approval and live client interoperability remain separate checks.
+
 ## 2026-12-14 — Initial public distribution snapshot
 
 - Public integration README, remote MCP manifest and operational documentation.

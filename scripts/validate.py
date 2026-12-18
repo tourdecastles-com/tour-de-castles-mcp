@@ -9,10 +9,29 @@ manifest = json.loads((ROOT / "server.json").read_text())
 assert manifest["name"] == "com.tourdecastles.app/tour-de-castles"
 assert len(manifest["description"]) <= 100
 assert manifest["remotes"] == [{"type": "streamable-http", "url": "https://app.tourdecastles.com/mcp/me"}]
+plugin = json.loads((ROOT / "plugin.json").read_text())
+assert plugin["name"] == "tour-de-castles"
+assert isinstance(plugin["description"], str) and 0 < len(plugin["description"]) <= 1024
+assert set(plugin) == {"name", "description"}
+connector = json.loads((ROOT / "mcp.json").read_text())
+# Exact equality ensures one remote server, matching the registry manifest,
+# with no fixed headers, embedded credentials or unresolved placeholders.
+assert connector == {"mcpServers": {plugin["name"]: manifest["remotes"][0]}}
+package_files = [
+    path for path in ROOT.rglob("*")
+    if path.is_file() and ".git" not in path.relative_to(ROOT).parts
+    and "__pycache__" not in path.relative_to(ROOT).parts
+]
+assert len(package_files) <= 1000
+assert sum(path.stat().st_size for path in package_files) <= 20_000_000
+skill_files = [path for path in package_files if path.name == "SKILL.md"]
+assert 1 <= len(skill_files) <= 32
 skill = ROOT / "skills/tourdecastles/SKILL.md"
+assert skill_files == [skill]
 body = skill.read_text()
 assert body.startswith("---\n") and '\n---\n' in body
 assert re.search(r'^name: tourdecastles\s*$', body, re.M)
+assert re.search(r'^description:\s*\S', body.split("---\n", 2)[1], re.M)
 refs = set(re.findall(r'references/([a-z-]+\.md)', body))
 assert len(refs) == 9, refs
 for ref in refs:
@@ -24,4 +43,4 @@ for path in ROOT.rglob("*.md"):
         target = unquote(target.split("#", 1)[0])
         if target:
             assert (path.parent / target).exists(), (path, target)
-print(f"OK: manifest, {len(refs)} skill references, relative Markdown links")
+print(f"OK: registry and plugin manifests, one remote MCP, {len(refs)} skill references, relative Markdown links, package limits ({len(package_files)} files)")

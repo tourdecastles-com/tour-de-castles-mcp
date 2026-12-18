@@ -22,8 +22,26 @@ This is the official public distribution and integration repository. The hosted 
 | [Public Intent API](https://tourdecastles.com/api/agent/intent) | Bounded, dated rail day-trip candidate from Valencia, Madrid, Lisbon or Porto | No account; zero route credits; experimental |
 | [Personal MCP](https://tourdecastles.com/tools/byom/) | Richer discovery, dated journeys, route alternatives, multi-day itineraries, nearby services and saved plans | Compatible remote MCP client; user authorization; applicable limits |
 | [Agent Skill](skills/tourdecastles/SKILL.md) | Decision policy, evidence standards and tool selection | Skill-capable host; no automatic authorization |
+| Agent Plugin | Install the Skill and Personal MCP together | Perplexity Computer or a compatible plugin host; authorize the connector separately |
 
 The public planning interface currently supports one-day rail requests for tomorrow through 14 days ahead, in origin-local time. A public result can be partial. Personal MCP can add capabilities, not guarantee that missing evidence exists. Use the least-friction interface that meets the traveller's needs.
+
+## Quickstart: Agent Plugin in Perplexity Computer
+
+The public repository is also an importable Agent Plugin: [plugin.json](plugin.json) identifies the package, [mcp.json](mcp.json) declares the hosted remote MCP server, and the existing [Agent Skill](skills/tourdecastles/SKILL.md) and its nine references supply the travel-planning decision policy. There is no separate copy of the Skill to maintain.
+
+1. In Perplexity Computer, open **Plugins** in the sidebar.
+2. Select **Add custom** → **Import plugin from GitHub**.
+3. Paste `https://github.com/tourdecastles-com/tour-de-castles-mcp`.
+4. On the imported plugin's page, confirm the Skill and the Tour de Castles MCP connector both appear.
+5. Connect the MCP connector and authorize access to your Tour de Castles account using the host's OAuth flow. No static credentials are bundled.
+6. In a Computer session, select the plugin using the slash menu. Start with a read-only request such as:
+
+   > Find five lesser-known heritage and nature places near Xàtiva in Spain. Use Tour de Castles where available, provide sources and distinguish verified facts from unknowns. Do not spend itinerary credits or save a plan.
+
+See Perplexity's [custom plugin import guide](https://www.perplexity.ai/help-center/en/articles/2026100802-create-or-upload-a-custom-plugin). A plan supporting Computer and any applicable administrator permissions are required. Installation enables the Skill; the MCP connector needs separate user authorization. Importing the package is not evidence that OAuth, tool discovery or execution has succeeded, and does not imply official catalog approval. If the connector is missing or connection fails, use the [authentication guide](docs/authentication.md) and report the redacted failure.
+
+The Skill retains the public-first Next Best Action policy and explicit confirmation before chargeable planning. For other hosts, check their plugin and remote MCP compatibility; the separate Skill and MCP installation paths below remain supported.
 
 ## Quickstart: Personal MCP
 
@@ -102,6 +120,7 @@ Free Explorer includes two one-time route credits per verified account; place an
 ## Repository and status
 
 - [server.json](server.json): remote-only manifest for the Official MCP Registry; publication status is separate.
+- [plugin.json](plugin.json) and [mcp.json](mcp.json): importable Skill + remote MCP Agent Plugin.
 - [AGENTS.md](AGENTS.md): published assistant guidance.
 - [Skill and references](skills/tourdecastles/): distribution snapshot.
 - [Security](SECURITY.md), [Contributing](CONTRIBUTING.md), [Changelog](CHANGELOG.md).
