@@ -72,6 +72,7 @@ Inspect the returned status, evidence, validation and `next_action`. HTTP 200 do
 
 - [Read SKILL.md](skills/tourdecastles/SKILL.md)
 - [Official installable package](https://tourdecastles.com/tourdecastles.skill)
+- [View the Tour de Castles Skill on Perplexity](https://www.perplexity.ai/plugins/skills/5aaadea0-d21c-4301-a687-18784e98d9cb)
 - [Machine-readable skill index](https://tourdecastles.com/.well-known/agent-skills/index.json)
 
 Install using your host's supported skill mechanism. For a filesystem-based host, keep the `skills/tourdecastles/` directory and its references together, following the host's instructions. Reading a file does not install a skill; installing a skill does not connect MCP or authorize calls.
