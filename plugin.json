@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tour-de-castles",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Discover hidden gems and plan practical, evidence-based journeys across Spain and Portugal. Combines the Tour de Castles travel-planning Skill with its Personal MCP connector for destination discovery, realistic itineraries, transport constraints, and source-backed results.",
   "author": {
     "name": "Tour de Castles",

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 - Agent Plugin 1.0.2
+
+- Add a Cursor-native manifest, an explicit native HTTP MCP configuration, and the original Tour de Castles logo.
+- Share the existing Skill, references, production endpoint and package version across both plugin formats.
+- Document local Cursor installation, OAuth and a read-only smoke test. Extend offline validation with cross-format, path, credential and logo checks.
+- Preserve the portable Agent Plugins 1.0.0 schemas and hosted service contract. Client runtime testing and Marketplace approval remain separate.
+
 ## 2026-12-18 - Agent Plugin 1.0.1
 
 - Pin both portable manifests to Agent Plugins 1.0.0 for Grok Build compatibility.

@@ -22,7 +22,7 @@ This is the official public distribution and integration repository. The hosted 
 | [Public Intent API](https://tourdecastles.com/api/agent/intent) | Bounded, dated rail day-trip candidate from Valencia, Madrid, Lisbon or Porto | No account; zero route credits; experimental |
 | [Personal MCP](https://tourdecastles.com/tools/byom/) | Richer discovery, dated journeys, route alternatives, multi-day itineraries, nearby services and saved plans | Compatible remote MCP client; user authorization; applicable limits |
 | [Agent Skill](skills/tourdecastles/SKILL.md) | Decision policy, evidence standards and tool selection | Skill-capable host; no automatic authorization |
-| Agent Plugin | Install the Skill and Personal MCP together | Perplexity Computer or a compatible plugin host; authorize the connector separately |
+| Agent Plugin | Install the Skill and Personal MCP together | Perplexity Computer, Grok Build, or Cursor; authorize the connector separately |
 
 The public planning interface currently supports one-day rail requests for tomorrow through 14 days ahead, in origin-local time. A public result can be partial. Personal MCP can add capabilities, not guarantee that missing evidence exists. Use the least-friction interface that meets the traveller's needs.
 
@@ -56,6 +56,27 @@ To test the connector in Grok:
 5. Confirm that a Tour de Castles read-only tool was actually called; a plain web answer does not establish a working MCP connection.
 
 For Grok Build, see the [plugin installation and publishing documentation](https://docs.grok.com/build/agents-window/plugins). The repository can be used for marketplace review; installing a package is separate from OAuth, runtime tool discovery, and marketplace approval. Personal MCP access is subject to account and plan limits. The plugin itself is free to install; the hosted service's pricing and consent rules remain unchanged.
+
+## Quickstart: Cursor (local plugin)
+
+The same repository also provides a Cursor-native [manifest](.cursor-plugin/plugin.json), a [remote HTTP configuration](mcp.cursor.json) and the existing [Agent Skill](skills/tourdecastles/SKILL.md). The native manifest explicitly selects the Cursor MCP configuration, leaving the portable `mcp.json` untouched. No separate Skill copy, local MCP process, token or API key is bundled.
+
+1. In a terminal on a machine with Cursor installed, clone the repository into the local plugin directory (choose a different folder if one already exists):
+
+   ```sh
+   mkdir -p ~/.cursor/plugins/local
+   git clone https://github.com/tourdecastles-com/tour-de-castles-mcp.git ~/.cursor/plugins/local/tour-de-castles
+   ```
+
+2. Reload the editor or restart it. Enable local plugin imports if your organization permits them. In Customize, confirm that one Tour de Castles Skill and one remote MCP server are discovered. Do not install a duplicate copy of the connector during this test.
+3. Connect the server via OAuth using your own Tour de Castles account. The production endpoint is `https://app.tourdecastles.com/mcp/me`; installation alone does not authorize access.
+4. Discover the tools and run this read-only test in an agent chat:
+
+   > Use Tour de Castles to find three lesser-known heritage and nature places near Xàtiva in Spain. Actually call an available read-only Tour de Castles tool, describe which facts came from it, cite sources where available and identify unknowns. Do not spend itinerary credits, create routes or save plans.
+
+5. Confirm the actual tool call succeeded and that no route credits were consumed. Record the client version, discovery result and any redacted OAuth or tool error. A model-generated response on its own is not proof of integration.
+
+For the native manifest conventions, see the [official Cursor template](https://github.com/cursor/plugin-template) and [official plugin specification](https://github.com/cursor/plugins). This package is designed for local installation; Marketplace listing and successful runtime interoperability require separate verification. The plugin is free to install. Hosted service account plans, limits and optional route-credit charges remain as published on the [pricing page](https://tourdecastles.com/pricing/). Marketplace distribution is subject to the [publisher terms](https://cursor.com/marketplace-publisher-terms).
 
 ## Quickstart: Personal MCP
 
@@ -134,7 +155,8 @@ Free Explorer includes two one-time route credits per verified account; place an
 ## Repository and status
 
 - [server.json](server.json): remote-only manifest for the Official MCP Registry; publication status is separate.
-- [plugin.json](plugin.json) and [mcp.json](mcp.json): importable Skill + remote MCP Agent Plugin.
+- [plugin.json](plugin.json) and [mcp.json](mcp.json): portable Skill + remote MCP Agent Plugin.
+- [.cursor-plugin/plugin.json](.cursor-plugin/plugin.json) and [mcp.cursor.json](mcp.cursor.json): native Cursor/Grok Build plugin configuration using the same Skill and remote endpoint.
 - [AGENTS.md](AGENTS.md): published assistant guidance.
 - [Skill and references](skills/tourdecastles/): distribution snapshot.
 - [Security](SECURITY.md), [Contributing](CONTRIBUTING.md), [Changelog](CHANGELOG.md).
@@ -146,4 +168,4 @@ If this integration is useful, a GitHub star or a reproducible issue report help
 
 ## License
 
-The portable plugin manifests and Agent Skill instructions are MIT-licensed; see [license scope](LICENSE.md). The hosted service, graph, private source code, trademarks, photographs and third-party data are not licensed by this repository.
+The portable and Cursor-native plugin configurations and Agent Skill instructions are MIT-licensed; see [license scope](LICENSE.md). The hosted service, graph, private source code, trademarks, photographs and third-party data are not licensed by this repository.

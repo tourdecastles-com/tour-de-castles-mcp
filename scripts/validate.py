@@ -28,6 +28,32 @@ connector = json.loads((ROOT / "mcp.json").read_text())
 # with no fixed headers, embedded credentials or unresolved placeholders.
 assert connector == {"$schema": schema_base + "mcp.schema.json",
                      "mcpServers": {plugin["name"]: manifest["remotes"][0]}}
+# The native Cursor/Grok Build manifest explicitly overrides default MCP
+# discovery, so hosts use their own transport syntax without duplicate servers.
+cursor = json.loads((ROOT / ".cursor-plugin/plugin.json").read_text())
+shared = {key: plugin[key] for key in ("name", "version", "description", "homepage",
+                                       "repository", "license", "keywords")}
+assert cursor == {
+    **shared,
+    "displayName": "Tour de Castles",
+    "author": {key: plugin["author"][key] for key in ("name", "email")},
+    "logo": "assets/logo.png",
+    "category": "productivity",
+    "tags": ["travel", "mcp", "heritage", "itinerary", "spain", "portugal"],
+    "skills": "./skills/",
+    "mcpServers": "./mcp.cursor.json",
+}
+assert (ROOT / cursor["skills"]).is_dir()
+assert (ROOT / cursor["mcpServers"]).is_file()
+native_mcp = json.loads((ROOT / cursor["mcpServers"]).read_text())
+assert native_mcp == {"mcpServers": {plugin["name"]: {
+    "type": "http", "url": manifest["remotes"][0]["url"]}}}
+logo = (ROOT / cursor["logo"]).read_bytes()
+assert logo.startswith(b"\x89PNG\r\n\x1a\n") and logo[12:16] == b"IHDR"
+width = int.from_bytes(logo[16:20], "big")
+height = int.from_bytes(logo[20:24], "big")
+assert width == height and width > 0
+assert not (ROOT / ".cursor-plugin/marketplace.json").exists()
 package_files = [
     path for path in ROOT.rglob("*")
     if path.is_file() and ".git" not in path.relative_to(ROOT).parts
@@ -54,4 +80,4 @@ for path in ROOT.rglob("*.md"):
         target = unquote(target.split("#", 1)[0])
         if target:
             assert (path.parent / target).exists(), (path, target)
-print(f"OK: registry and plugin manifests, one remote MCP, {len(refs)} skill references, relative Markdown links, package limits ({len(package_files)} files)")
+print(f"OK: registry and both plugin formats, one remote MCP per format, {len(refs)} skill references, relative Markdown links, package limits ({len(package_files)} files)")
