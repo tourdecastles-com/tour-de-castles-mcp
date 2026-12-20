@@ -7,6 +7,7 @@
 <a href="https://weverlabs.com/directory/"><img src="https://weverlabs.com/favicon.svg" width="24" height="24" alt="" /> Listed on Wever Labs Agent Directory</a>
 [![Listed in ToolIndex](https://toolindex.org/badges/tour-de-castles-ada3036e.svg)](https://toolindex.org/tools/tour-de-castles-ada3036e/)
 <a href="https://toolradar.com/tools/tour-de-castles"><img src="https://toolradar.com/api/badge/tour-de-castles?type=review&amp;style=light&amp;shape=crest&amp;v=5" width="90" height="90" alt="Tour de Castles on Toolradar" /></a>
+<a href="https://www.aidirectori.es/ai-tools/tour-de-castles" target="_blank" rel="noopener noreferrer"><img src="https://cdn.aidirectori.es/ai-tools/badges/dark-mode.png" alt="AI Directories Badge" width="140" /></a>
 
 [Website](https://tourdecastles.com/) · [Connect your AI](https://tourdecastles.com/tools/byom/) · [Agent documentation](https://tourdecastles.com/for-agents/) · [Pricing](https://tourdecastles.com/pricing/) · [MCP directory listing](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
 
