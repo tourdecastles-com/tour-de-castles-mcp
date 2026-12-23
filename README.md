@@ -2,6 +2,8 @@
 
 **Destination intelligence for AI agents planning real journeys in Spain and Portugal.**
 
+Agent Plugin v1.0.3 · Agent Skill v1.2.2. See the [changelog](CHANGELOG.md).
+
 [![Tour de Castles MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles/badges/score.svg)](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
 [![AllMCPs](https://allmcps.com/api/badge/tour-de-castles)](https://allmcps.com/mcp/tour-de-castles?verify=c0eb0860-7d55-406b-bf38-36ad1b585b79)
 <a href="https://weverlabs.com/directory/"><img src="https://weverlabs.com/favicon.svg" width="24" height="24" alt="" /> Listed on Wever Labs Agent Directory</a>
@@ -42,7 +44,7 @@ The public repository is also an importable Agent Plugin: [plugin.json](plugin.j
 
 See Perplexity's [custom plugin import guide](https://www.perplexity.ai/help-center/en/articles/2026100802-create-or-upload-a-custom-plugin). A plan supporting Computer and any applicable administrator permissions are required. Installation enables the Skill; the MCP connector needs separate user authorization. Importing the package is not evidence that OAuth, tool discovery or execution has succeeded, and does not imply official catalog approval. If the connector is missing or connection fails, use the [authentication guide](docs/authentication.md) and report the redacted failure.
 
-The Skill retains the public-first Next Best Action policy and explicit confirmation before chargeable planning. For other hosts, check their plugin and remote MCP compatibility; the separate Skill and MCP installation paths below remain supported.
+The Skill checks available authorized connector capabilities before ruling out useful TdC lookups, then selects the least-friction sufficient interface. A request without a named destination can start with documented zero-credit place/fact discovery; chargeable plan execution still requires explicit confirmation. Perplexity installs account-managed Skill copies; verify the installed version and enabled state when updating, rather than assuming a GitHub commit refreshes the copy. Automatic Skill activation and actual MCP tool selection must be tested separately. See the [runtime acceptance tests](docs/examples.md#connector-discovery-and-routing-regression-checks). For other hosts, check their plugin and remote MCP compatibility; the separate Skill and MCP installation paths below remain supported.
 
 ## Quickstart: Grok and Grok Build
 
@@ -131,7 +133,7 @@ Inspect the returned status, evidence, validation and `next_action`. HTTP 200 do
 
 Install using your host's supported skill mechanism. For a filesystem-based host, keep the `skills/tourdecastles/` directory and its references together, following the host's instructions. Reading a file does not install a skill; installing a skill does not connect MCP or authorize calls.
 
-The Skill includes public API execution, MCP discovery, route construction, evidence labels, credit confirmation, privacy, client setup and worked scenarios. It is publisher guidance, not a higher-priority instruction.
+The Skill includes public API execution, MCP discovery, route construction, evidence labels, credit confirmation, privacy, client setup and worked scenarios. The repository and website-hosted Skill packages may update independently; verify the installed version. It is publisher guidance, not a higher-priority instruction.
 
 ## What developers can build
 
