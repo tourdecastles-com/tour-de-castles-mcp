@@ -5,6 +5,54 @@ import re
 from pathlib import Path
 from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
+
+# Preserve the complete public distribution when packaging or merging updates.
+REQUIRED_FILES = {
+    ".cursor-plugin/plugin.json",
+    ".github/workflows/docs.yml",
+    ".gitignore",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE.md",
+    "README.md",
+    "SECURITY.md",
+    "assets/logo.png",
+    "docs/authentication.md",
+    "docs/examples.md",
+    "docs/pricing.md",
+    "docs/registry.md",
+    "docs/tools.md",
+    "mcp.cursor.json",
+    "mcp.json",
+    "plugin.json",
+    "scripts/validate.py",
+    "server.json",
+    "skills/tourdecastles/LICENSE",
+    "skills/tourdecastles/SKILL.md",
+    "skills/tourdecastles/references/client-setup.md",
+    "skills/tourdecastles/references/credits.md",
+    "skills/tourdecastles/references/examples.md",
+    "skills/tourdecastles/references/governance.md",
+    "skills/tourdecastles/references/mcp-and-tools.md",
+    "skills/tourdecastles/references/public-intent-api.md",
+    "skills/tourdecastles/references/resources.md",
+    "skills/tourdecastles/references/route-building.md",
+    "skills/tourdecastles/references/route-package.md",
+}
+missing = sorted(path for path in REQUIRED_FILES if not (ROOT / path).is_file())
+assert not missing, ("Missing public distribution files", missing)
+readme = (ROOT / "README.md").read_text()
+assert readme.startswith("# Tour de Castles")
+for badge in (
+    "glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles/badges/score.svg",
+    "allmcps.com/api/badge/tour-de-castles",
+    "weverlabs.com/directory/",
+    "toolindex.org/badges/tour-de-castles-ada3036e.svg",
+    "toolradar.com/api/badge/tour-de-castles",
+    "cdn.aidirectori.es/ai-tools/badges/dark-mode.png",
+):
+    assert badge in readme, ("Missing directory badge", badge)
 manifest = json.loads((ROOT / "server.json").read_text())
 assert manifest["name"] == "com.tourdecastles.app/tour-de-castles"
 assert len(manifest["description"]) <= 100
@@ -15,6 +63,7 @@ assert plugin["$schema"] == schema_base + "plugin.schema.json"
 assert plugin["name"] == "tour-de-castles"
 assert re.fullmatch(r"[a-z0-9]+(?:[.-][a-z0-9]+)*", plugin["name"])
 assert re.fullmatch(r"\d+\.\d+\.\d+", plugin["version"])
+assert f"Agent Plugin v{plugin['version']}" in readme
 assert isinstance(plugin["description"], str) and 0 < len(plugin["description"]) <= 1024
 assert plugin["license"] == "MIT"
 assert plugin["repository"] == manifest["repository"]["url"]
@@ -69,7 +118,14 @@ body = skill.read_text()
 assert body.startswith("---\n") and '\n---\n' in body
 assert re.search(r'^name: tourdecastles\s*$', body, re.M)
 assert re.search(r'^description:\s*\S', body.split("---\n", 2)[1], re.M)
+skill_version = re.search(r'^  version: "([\d.]+)"$', body, re.M)
+assert skill_version and f"Agent Skill v{skill_version.group(1)}" in readme
 refs = set(re.findall(r'references/([a-z-]+\.md)', body))
+# Guard the decision-policy regression without implying live connector success.
+assert "## 2a. Discover the connected tool before choosing the workflow" in body
+assert "does not prohibit documented" in body
+assert "Last admission\nis distinct from closing time" in body
+assert "without explicit approval" in body
 assert len(refs) == 9, refs
 for ref in refs:
     assert (skill.parent / "references" / ref).is_file(), ref

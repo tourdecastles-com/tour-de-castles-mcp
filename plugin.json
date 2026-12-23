@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tour-de-castles",
-  "version": "1.0.2",
-  "description": "Discover hidden gems and plan practical, evidence-based journeys across Spain and Portugal. Combines the Tour de Castles travel-planning Skill with its Personal MCP connector for destination discovery, realistic itineraries, transport constraints, and source-backed results.",
+  "version": "1.0.3",
+  "description": "Find lesser-known castles, historic towns, villages and nature in Spain and Portugal; discover reachable places and plan practical car-free or multi-day journeys with sources, transport, opening hours and budgets. Includes the travel Skill and authorized Personal MCP; place and fact lookup uses zero route credits within limits, and chargeable planning requires explicit approval.",
   "author": {
     "name": "Tour de Castles",
     "email": "team@tourdecastles.com",
@@ -11,5 +11,13 @@
   "homepage": "https://tourdecastles.com/for-agents/",
   "repository": "https://github.com/tourdecastles-com/tour-de-castles-mcp",
   "license": "MIT",
-  "keywords": ["travel", "Spain", "Portugal", "heritage", "hidden-gems", "itinerary", "public-transport"]
+  "keywords": [
+    "travel",
+    "Spain",
+    "Portugal",
+    "heritage",
+    "hidden-gems",
+    "itinerary",
+    "public-transport"
+  ]
 }

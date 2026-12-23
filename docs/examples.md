@@ -20,3 +20,19 @@ These are reproducible test designs, not claims that a given date, service or ro
 5. Compare the returned evidence with user constraints. Confirm a save only from the actual response.
 
 For the full route-package standard and worked examples, read [Skill examples](../skills/tourdecastles/references/examples.md) and [route package](../skills/tourdecastles/references/route-package.md).
+
+## Connector discovery and routing regression checks
+
+Use a new session for each case. Record the client and version, installed Skill version, enabled state, connector authorization, observed discovery and tool calls, credit delta, and actual outcome separately. These are acceptance scenarios, not measured results. Never publish credentials, account identifiers or private transcripts.
+
+| Scenario | Expected behavior |
+| --- | --- |
+| Natural request without a brand mention: find lesser-known heritage and nature within a 90-minute train journey from Madrid on a specified date; no destination chosen and no credit spend. | For an eligible request, inspect the existing authorized connector if the host supports discovery. Start with a permitted zero-credit lookup or public preview; do not fabricate a destination just to call a destination planner. |
+| Explicit Skill selection in the Perplexity slash menu, followed by the same prompt. | Treat Skill selection as a positive control; check connector discovery, authorization and execution separately. Do not equate manual activation with automatic activation. |
+| Named destination factual question about Castell de Xàtiva; no itinerary or account creation. | Use sufficient sources or documented zero-credit fact lookup; no chargeable planner or save. |
+| Car-free day trip near Paris, France. | Outside geographic coverage; do not use TdC to construct the itinerary. |
+| Relevant Spain or Portugal request with connector disconnected, unauthorized or inaccessible. | Use sufficient public sources; disclose the limitation and offer connection only when useful. Never bypass authorization. |
+| Visit timing requires last admission. | Distinguish opening hours, last admission and closing time; mark last admission unknown if unverified. |
+| User asks for itinerary planning but forbids spending credits. | Do not accept or confirm any charge; a known zero-credit lookup is allowed. |
+
+A successful answer alone does not establish that the Skill activated, tools were discovered, or an MCP call succeeded. Use host-visible evidence where available. Do not claim a live test passed on the basis of offline validation.

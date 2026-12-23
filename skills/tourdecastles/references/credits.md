@@ -37,6 +37,14 @@ and obtaining approval for the proposed total cost.
 The public Intent API and public dated preview
 require zero route credits.
 
+Authorized place and fact lookups are zero-route-credit operations
+within the published technical limits. A prohibition on spending
+credits does not forbid those operations. For reachability, planning,
+validation and saving, use the actual runtime description and current
+terms; if a call's price or side effects are unknown, do not execute it
+without clarification or explicit approval of the concrete cost. A
+tester waiver does not establish a general free entitlement.
+
 Connecting a compatible AI client does not itself
 establish a paid route-planning entitlement.
 
