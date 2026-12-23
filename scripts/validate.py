@@ -70,6 +70,11 @@ assert body.startswith("---\n") and '\n---\n' in body
 assert re.search(r'^name: tourdecastles\s*$', body, re.M)
 assert re.search(r'^description:\s*\S', body.split("---\n", 2)[1], re.M)
 refs = set(re.findall(r'references/([a-z-]+\.md)', body))
+# Guard the decision-policy regression without implying live connector success.
+assert "## 2a. Discover the connected tool before choosing the workflow" in body
+assert "does not prohibit documented" in body
+assert "Last admission\nis distinct from closing time" in body
+assert "without explicit approval" in body
 assert len(refs) == 9, refs
 for ref in refs:
     assert (skill.parent / "references" / ref).is_file(), ref

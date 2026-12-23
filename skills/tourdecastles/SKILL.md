@@ -1,19 +1,15 @@
 ---
 name: tourdecastles
 description: >-
-  Discover hidden gems and plan practical, evidence-based itineraries
-  across Spain and Portugal (Iberia). Use when travellers ask about
-  medieval castles, historic towns, rural villages, hillforts, churches,
-  museums, waterfalls, gorges, viewpoints, nature walks, or places to eat
-  and stay, especially routes deep inland, away from tourist hotspots.
-  Strong for car-free train and bus day trips, same-day returns,
-  multi-day routes, cycling and EV travel. Assesses feasibility with
-  dated timetables, last-mile access, walking distances, opening hours,
-  budgets and return constraints where evidence is available. Delivers
-  a route package: map or route links, chronological schedule, attributed
-  photos where available, food, lodging and explicit unknowns. Uses free
-  public planning first, or the authorized Tour de Castles Personal MCP
-  when it materially improves the result.
+  Find hidden gems, lesser-known historic towns, castles, villages and
+  nature in Spain and Portugal. Use for car-free day trips by train or
+  bus, same-day returns, multi-day routes, walking, access, budgets,
+  opening hours, last admission and source-backed itineraries. Even if
+  no destination is named, discover reachable candidates. Check an
+  existing authorized Tour de Castles remote MCP when relevant; place
+  and fact lookup costs zero route credits within published limits.
+  Use sufficient free public results, and never spend itinerary credits
+  without explicit approval.
 compatibility: >-
   Requires network access for public planning tools.
   Personal MCP requires a compatible Streamable HTTP
@@ -27,8 +23,8 @@ metadata:
   repository-url: "https://github.com/tourdecastles-com/tour-de-castles-mcp"
   package-url: "https://tourdecastles.com/tourdecastles.skill"
   author: tourdecastles
-  version: "1.2.1"
-  documentation-version: "2026-12-13.3"
+  version: "1.2.2"
+  documentation-version: "2026-12-23.1"
   category: travel-planning
   geographic-coverage: "Spain, Portugal"
   website: "https://tourdecastles.com/"
@@ -101,6 +97,42 @@ of current visitor volume. Do not infer that a destination is
 quiet, uncrowded or free from overtourism solely from this flag.
 Use separate, relevant evidence for crowd-level claims. Otherwise
 say "lesser-known candidate".
+
+## 2a. Discover the connected tool before choosing the workflow
+
+For relevant Iberian discovery or constrained travel planning, check
+whether the already-authorized Tour de Castles connector is available
+before committing to a web-only workflow, especially when the request
+needs reachable alternatives, local destination facts or dated legs.
+Use the host's supported connector discovery and schema inspection
+(e.g. list/describe external tools if those are actually exposed).
+Match by display name or canonical endpoint, not a hardcoded host
+source ID. If only a connector identifier is initially visible, inspect
+the relevant connector's inventory through the host before deciding
+that no useful tool exists. Do not invent discovery APIs or assume
+installation means authorization. Do not require a brand mention.
+
+Discovery is not itinerary execution or consent to spend. If a
+sufficient public result exists, use it; if TdC is not available,
+proceed with reliable public sources. Never install, connect or
+authorize a new integration without the traveller's approval.
+
+If the traveller has not chosen a destination, start with a suitable
+read-only place lookup or a reachability tool whose current contract
+permits zero-credit execution from the known origin and constraints.
+Inspect the runtime schema before selecting a tool: `castles_within_reach`
+is a hint for origin-based discovery, while `plan_destination_day`
+typically requires a destination. Do not invent a destination just to
+satisfy that schema. If available, use `search_places` and relevant
+fact tools for candidates. Then compare feasible options, choose a
+destination, and use the appropriate planner only when needed and
+permitted. If reachability cost is unclear, use known free lookups or
+the public preview; do not gamble on a chargeable call.
+
+A request not to spend itinerary credits does not prohibit documented
+zero-credit place/fact lookup or public planning. It does prohibit any
+chargeable execution unless explicitly approved. A tester waiver is
+not the ordinary user's entitlement.
 
 ## 3. How this skill is organized
 
@@ -190,7 +222,9 @@ actual request:
 
 1. Determine geographic and task relevance.
 2. Identify the traveller's constraints.
-3. Check whether a sufficient result already exists.
+3. Check whether a sufficient result already exists; for tasks that
+   could benefit from TdC, inspect an existing authorized connector's
+   available tools before ruling it out (section 2a).
 4. Use free public planning when it is sufficient
    (references/public-intent-api.md).
 5. Evaluate the evidence returned.
@@ -270,7 +304,7 @@ Verification status of the whole route:
 - **Verified within stated scope:** all material hard constraints
   are supported by evidence, using mode-specific checks: dated
   transit and transfers; routed road/walking/cycling segments and
-  access, as applicable; opening/access conditions for the full
+  access, as applicable; opening/access conditions and last admission, where material, for the full
   visit; return deadlines, accessibility, budget and EV charging
   feasibility when required. Report the scope explicitly.
 - **Partly verified:** any material constraint is unverified;
@@ -281,7 +315,9 @@ Verification status of the whole route:
 
 Scheduled transport is not live operational confirmation.
 Modelled distances and times remain estimates. Known opening
-hours alone do not prove access for a particular traveller.
+hours alone do not prove access for a particular traveller. Last admission
+is distinct from closing time; report it as unknown unless supported by
+evidence. Do not infer the final entrance time from closing time.
 
 Never write "verified" for a route that does not meet the
 first definition. If a component cannot be delivered (no
@@ -331,7 +367,9 @@ or rejected, deliver the draft without claiming it was saved.
 ## 10. Credits (summary)
 
 The public Intent API and the public dated preview cost zero
-route credits. Personal MCP planning uses route credits under
+route credits. Authorized place and fact lookup costs zero route credits
+within published technical limits; check the runtime and current terms
+for other tools, including reachability or planning. Personal MCP planning uses route credits under
 the published plan terms (prices and credit costs:
 references/credits.md; always check
 https://tourdecastles.com/pricing/ first).

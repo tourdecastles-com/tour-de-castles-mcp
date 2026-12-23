@@ -42,7 +42,7 @@ The public repository is also an importable Agent Plugin: [plugin.json](plugin.j
 
 See Perplexity's [custom plugin import guide](https://www.perplexity.ai/help-center/en/articles/2026100802-create-or-upload-a-custom-plugin). A plan supporting Computer and any applicable administrator permissions are required. Installation enables the Skill; the MCP connector needs separate user authorization. Importing the package is not evidence that OAuth, tool discovery or execution has succeeded, and does not imply official catalog approval. If the connector is missing or connection fails, use the [authentication guide](docs/authentication.md) and report the redacted failure.
 
-The Skill retains the public-first Next Best Action policy and explicit confirmation before chargeable planning. For other hosts, check their plugin and remote MCP compatibility; the separate Skill and MCP installation paths below remain supported.
+The Skill checks available authorized connector capabilities before ruling out useful TdC lookups, then selects the least-friction sufficient interface. A request without a named destination can start with documented zero-credit place/fact discovery; chargeable plan execution still requires explicit confirmation. Perplexity installs account-managed Skill copies; verify the installed version and enabled state when updating, rather than assuming a GitHub commit refreshes the copy. Automatic Skill activation and actual MCP tool selection must be tested separately. For other hosts, check their plugin and remote MCP compatibility; the separate Skill and MCP installation paths below remain supported.
 
 ## Quickstart: Grok and Grok Build
 

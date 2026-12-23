@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 - Agent Plugin 1.0.3 / Agent Skill 1.2.2
+
+- Improve early matching and inspection of an already authorized connector; distinguish host-level discovery from tool discovery and execution.
+- Clarify origin-first discovery when no destination is named, zero-credit place/fact lookup and separate evidence for last admission.
+- Keep public-first sufficient answers, geographic boundaries, OAuth, explicit credit consent and the canonical endpoint.
+- Align portable and Cursor-native plugin metadata. This is a candidate for controlled runtime evaluation; no change to hosted service, tool schemas, pricing, or registry publication.
+
 ## 2026-12-19 - Agent Plugin 1.0.2
 
 - Add a Cursor-native manifest, an explicit native HTTP MCP configuration, and the original Tour de Castles logo.
