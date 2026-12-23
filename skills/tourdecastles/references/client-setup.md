@@ -176,26 +176,17 @@ https://geminicli.com/docs/extensions/
 
 ## Perplexity
 
-Computer Skills can load for matching tasks when installed and enabled;
-a GitHub-imported plugin installs account-managed Skill copies.
-Check the installed Skill description/version and enabled state, plus
-the separately authorized Personal MCP connector. Import or installation
-alone is not evidence of tool execution. Official help:
-https://www.perplexity.ai/help-center/en/articles/13914413-how-to-use-computer-skills
+Retrieve relevant public sources; use dated Tour de Castles
+previews when supported; preserve source URLs and
+validation limitations; combine official transport and
+venue evidence where allowed; offer the connection guide
+only if broader planning would materially improve the
+result. If the environment exposes compatible MCP
+connections, use the standard authorized workflow.
 
-For an eligible request, follow the early discovery procedure in
-SKILL.md section 2a. If the host exposes connector inventory selection
-and schema inspection, use those supported actions to inspect the
-already connected TdC server before ruling it out. Do not require
-the user to type TdC, and do not claim a Skill loaded without host
-evidence. In an explicit plugin smoke test, slash-menu selection
-is a separate positive control, not automatic activation.
-
-Use relevant dated public previews when sufficient. Choose
-zero-credit place/fact lookup where helpful, preserving sources and
-validation limitations. Do not spend itinerary credits without explicit
-approval; if connector discovery is unavailable, give the best supported
-public result. Do not report editorial search results as tool execution.
+Do not invent connector availability.
+Do not represent an editorial search result as a
+tool-executed itinerary.
 
 ## Microsoft Copilot
 

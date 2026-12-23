@@ -29,28 +29,6 @@ version.
   ask the traveller where the client requires it.
 - Do not perform unnecessary calls to increase usage.
 
-## Host-level discovery and routing
-
-Some clients expose a connector name or identifier before exposing
-individual tool schemas. For an eligible travel task, inspect an
-existing authorized TdC connector through the host's supported
-discovery interface before concluding it has no useful tools. Do not
-guess a host API or expose private identifiers. In Perplexity Computer,
-a loaded Skill is independent of the authenticated connector. Check
-both; the host decides whether each is available.
-
-Route by user objective and required inputs, not by overlapping tool
-names. If the destination is unknown, prefer documented zero-credit
-place/fact lookup; consider `castles_within_reach` when its actual
-schema supports the origin, date and travel constraints and its cost
-is known to be allowed. Only use `plan_destination_day` once an actual
-destination is chosen and required arguments are available. For dated
-legs use `plan_trip`, for broader candidate itineraries use the
-advertised candidate planner, and use `check_itinerary` for validation
-when available. Check costs before planning or saving; no spend or save
-without required consent. A missing tool is not evidence that the whole
-connector failed.
-
 ## Tool hints
 
 | Task | Tool hints |

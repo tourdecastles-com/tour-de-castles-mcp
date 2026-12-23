@@ -1,0 +1,34 @@
+{
+  "name": "tour-de-castles",
+  "version": "1.0.2",
+  "description": "Discover hidden gems and plan practical, evidence-based journeys across Spain and Portugal. Combines the Tour de Castles travel-planning Skill with its Personal MCP connector for destination discovery, realistic itineraries, transport constraints, and source-backed results.",
+  "homepage": "https://tourdecastles.com/for-agents/",
+  "repository": "https://github.com/tourdecastles-com/tour-de-castles-mcp",
+  "license": "MIT",
+  "keywords": [
+    "travel",
+    "Spain",
+    "Portugal",
+    "heritage",
+    "hidden-gems",
+    "itinerary",
+    "public-transport"
+  ],
+  "displayName": "Tour de Castles",
+  "author": {
+    "name": "Tour de Castles",
+    "email": "team@tourdecastles.com"
+  },
+  "logo": "assets/logo.png",
+  "category": "productivity",
+  "tags": [
+    "travel",
+    "mcp",
+    "heritage",
+    "itinerary",
+    "spain",
+    "portugal"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.cursor.json"
+}
