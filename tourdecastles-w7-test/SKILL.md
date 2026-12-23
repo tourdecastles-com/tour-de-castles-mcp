@@ -1,5 +1,5 @@
 ---
-name: tourdecastles
+name: tourdecastles-w7-test
 description: >-
   Find hidden gems, lesser-known historic towns, castles, villages and
   nature in Spain and Portugal. Use for car-free day trips by train or

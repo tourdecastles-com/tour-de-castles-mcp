@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "tour-de-castles": {
-      "type": "http",
-      "url": "https://app.tourdecastles.com/mcp/me"
-    }
-  }
-}
