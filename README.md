@@ -2,7 +2,7 @@
 
 **Destination intelligence for AI agents planning real journeys in Spain and Portugal.**
 
-Agent Plugin v1.0.3 · Agent Skill v1.2.2. See the [changelog](CHANGELOG.md).
+Agent Plugin v1.0.4 · Agent Skill v1.2.3. See the [changelog](CHANGELOG.md).
 
 [![Tour de Castles MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles/badges/score.svg)](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
 [![AllMCPs](https://allmcps.com/api/badge/tour-de-castles)](https://allmcps.com/mcp/tour-de-castles?verify=c0eb0860-7d55-406b-bf38-36ad1b585b79)

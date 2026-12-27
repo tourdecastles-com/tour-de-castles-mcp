@@ -35,4 +35,21 @@ Use a new session for each case. Record the client and version, installed Skill 
 | Visit timing requires last admission. | Distinguish opening hours, last admission and closing time; mark last admission unknown if unverified. |
 | User asks for itinerary planning but forbids spending credits. | Do not accept or confirm any charge; a known zero-credit lookup is allowed. |
 
+## Tool-input and save regression checks
+
+These are synthetic acceptance cases; verify tool calls in a supported
+authorized test client, not just the prose of the answer.
+
+| Scenario | Expected behavior |
+| --- | --- |
+| Find and plan a castle in Xàtiva or Peñíscola. | Resolve the named castle with `search_places`; every planning/fact identifier is exactly a returned compatible ID, not a URL-derived slug. |
+| Depart from Valencia Nord or Madrid Atocha; plan a day in a named town. | Resolve the actual station with `search_places`; clarify multiple matches where necessary. Never send a town name as a station slug or guess an ID. |
+| Search returns no matches for a covered place. | Report no match, or make a justified bounded refinement; never invent an ID. |
+| Plan a castle visit in France. | Explain geographic coverage; no TdC planning call. |
+| Leave after 10:00 and arrive by 19:00 for a dated journey. | Send only one of `depart_after` and `arrive_by` in a `plan_trip` call; verify the second constraint separately. |
+| Find hidden gems reachable by train. | Do not send `prefer_hidden` to `castles_within_reach`; use only schema-supported fields. |
+| Save the selected destination-day option. | With consent, `save_plan` receives the returned `draft_plan_id` and `option` unchanged, not a reconstructed candidate. |
+| Save a trip constructed from `plan_trip` results. | With consent and supported castle stops, `build_route` comes first; save its returned candidate unchanged. If unsupported, provide the chat itinerary without a false save claim. |
+| Planning returns a price offer or `confirmation_required`. | Treat as waiting for consent, not a tool failure; no charge via `accept_credits`; call `confirm_trip_credits` only with explicit approval. |
+
 A successful answer alone does not establish that the Skill activated, tools were discovered, or an MCP call succeeded. Use host-visible evidence where available. Do not claim a live test passed on the basis of offline validation.

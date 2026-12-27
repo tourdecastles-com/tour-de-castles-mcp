@@ -34,9 +34,13 @@ returned, and say when the access point is unknown.
 2. **Discover candidates.** Search near the area of interest
    (`near` and `radius_km`, or `region`) across all relevant
    classes, not only castles. Prefer lesser-known candidates
-   when asked: use planner options such as `prefer_hidden` and
-   tags such as `quiet`, and call a place a hidden gem only
-   when evidence supports it.
+   when asked: use `prefer_hidden` only in `plan_candidates` (or
+   its runtime equivalent) and `plan_suggest` if advertised, never
+   in `castles_within_reach`. Use tags such as `quiet` only where
+   supported. Call a place a hidden gem only when evidence supports it.
+   Resolve castle and station IDs through `search_places`; copy them
+   exactly. An empty search is a valid no-match result. Do not plan
+   outside Spain and Portugal.
 3. **Check what each candidate needs.** Read the facts tools for
    access, hours, hazards, visit mode, accessibility and station
    proximity. Drop or flag places that are closed, restricted or
@@ -54,7 +58,8 @@ returned, and say when the access point is unknown.
    - Trips that fit a budget: the budget planner.
    - Exact dated journeys between any two points, including a
      village, nature object or hillfort given as coordinates:
-     the trip planner.
+     the trip planner (`plan_trip`): send `depart_after` or `arrive_by`,
+     not both; verify the other time constraint separately.
 5. **Stitch the days.** For stops the planners do not accept,
    compose the legs yourself from tool evidence: scheduled legs
    from the trip planner, walks from tool results, visits with
@@ -70,6 +75,11 @@ returned, and say when the access point is unknown.
    and near each overnight base. Confirm that evening arrival
    and next morning departure still work.
 8. **Save and share** when the traveller wants it. Saving
+   a destination-day result uses its returned `draft_plan_id` and
+   `option`; a `plan_trip` journey requires `build_route` first for
+   supported castle routes. Use the candidate returned by `build_route`
+   or `plan_candidates` unchanged; never assemble a candidate by hand.
+   Check the runtime schema, cost and consent before acting. Saving
    rechecks dated candidates against timetables and refuses
    candidates that fail or lack required parts. Report the
    share link, GPX and map link only if the server returned

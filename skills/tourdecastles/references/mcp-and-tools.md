@@ -94,6 +94,40 @@ flow.
   `candidate_index` and `assessment_revision` are server values.
   Pass them back unchanged.
 
+- **Castle and station IDs.** Use `search_places` to resolve IDs
+  before passing them to a tool that expects a castle ID or station
+  slug. Copy the exact returned value accepted by the target schema.
+  Do not construct IDs from a name, example pattern, public URL or
+  Wikidata ID. A town does not identify a station; select a returned
+  station or clarify when there are several matches.
+- **No match.** Spain and Portugal are the service's geographic
+  coverage. An empty search is a valid response. Do not substitute
+  guessed IDs or call a planner on places outside coverage.
+
+## Argument and save contracts
+
+- `plan_trip`: send exactly one of `depart_after` or `arrive_by`,
+  as appropriate for the journey. Check the other requested constraint
+  separately using the returned evidence or an authorized supported
+  follow-up. Neither constraint may be silently dropped.
+- `prefer_hidden`: only `plan_candidates` (or its advertised alias)
+  and `plan_suggest`, when the current runtime schema lists it.
+  Do not send it to `castles_within_reach`.
+- `plan_destination_day`: save the selected option using the returned
+  `draft_plan_id` and `option` unchanged, if the save schema supports
+  them. Do not convert an option into a candidate.
+- `plan_trip`: returns journeys, not a saveable candidate or draft.
+  If the traveller wants to save a supported castle route, call
+  `build_route` with the selected, resolved castle IDs and constraints,
+  then pass its returned candidate unchanged to `save_plan`.
+  Preserve the user's constraints; check the result against the trip.
+- `plan_candidates` and `build_route`: pass the selected server-issued
+  candidate unchanged to the supported `save_plan` candidate input.
+  Never reconstruct nested candidates or legs. If the necessary schema,
+  output, permission or consent is absent, give the verified result in
+  the conversation instead. Check cost and consent before each
+  chargeable operation, and obtain permission before saving.
+
 ## Availability and scope checks
 
 Before relying on a capability, check:

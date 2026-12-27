@@ -126,6 +126,20 @@ assert "## 2a. Discover the connected tool before choosing the workflow" in body
 assert "does not prohibit documented" in body
 assert "Last admission\nis distinct from closing time" in body
 assert "without explicit approval" in body
+# Preserve input-safety rules and the payment boundary across releases.
+for marker in (
+    "Never\n  compose IDs",
+    "empty search is a valid no-match result",
+    "`arrive_by`, never both",
+    "never with `castles_within_reach`",
+    "`draft_plan_id` and `option`",
+    "`build_route` first",
+    "Never construct a candidate",
+):
+    assert marker in body, ("Missing input-safety rule", marker)
+credit_doc = (skill.parent / "references/credits.md").read_text()
+assert "planning tools do not charge via `accept_credits`" in credit_doc
+assert "confirmation_required" in credit_doc
 assert len(refs) == 9, refs
 for ref in refs:
     assert (skill.parent / "references" / ref).is_file(), ref

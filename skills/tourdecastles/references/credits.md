@@ -97,14 +97,12 @@ Avoid duplicate chargeable requests.
   (for example `needs_upgrade` or `quota_exhausted`) come with a
   pricing page; point the traveller there and do not buy
   anything.
-- Fallback. If `confirm_trip_credits` is not in the runtime tool
-  list, use only the credit-confirmation mechanism that the
-  runtime schema of the planning tools documents (for example an
-  explicit credit-acceptance argument such as `accept_credits`,
-  if the schema lists it). Set such an argument only after the
-  traveller explicitly agreed to the price. If the runtime
-  documents no mechanism, do not run chargeable planning: give
-  the public result and explain the limitation.
+- Production Personal MCP charges only through `confirm_trip_credits`;
+  planning tools do not charge via `accept_credits`. A price offer or
+  `confirmation_required` result is a consent step, not a server
+  failure or evidence of payment. If the confirmation tool is absent,
+  do not try to pay via a planning argument: provide useful public
+  information and explain the limitation.
 - Refinements of the same paid trip (for example a different
   food preference, an earlier return, a nature stop first) may
   be free when passed with the trip's `trip_id`. Prefer them to

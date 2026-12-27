@@ -26,8 +26,8 @@ metadata:
   repository-url: "https://github.com/tourdecastles-com/tour-de-castles-mcp"
   package-url: "https://tourdecastles.com/tourdecastles.skill"
   author: tourdecastles
-  version: "1.2.2"
-  documentation-version: "2026-12-23.1"
+  version: "1.2.3"
+  documentation-version: "2026-12-27.1"
   category: travel-planning
   geographic-coverage: "Spain, Portugal"
   website: "https://tourdecastles.com/"
@@ -270,6 +270,35 @@ invalid request. Respect a refusal to connect or pay.
   task, never a personal or conversation identifier). It is
   not `trip_id`, which belongs to a returned trip. Details in
   references/mcp-and-tools.md.
+- **Place and station IDs.** Resolve castle and station identifiers
+  with `search_places` before using them in planning or fact tools.
+  Use the exact returned ID compatible with the target schema. Never
+  compose IDs from names, URLs, slugs, Wikidata IDs or examples. A town
+  name is not a station ID; resolve the actual station, and clarify
+  ambiguous matches rather than guessing.
+- **Coverage and empty search.** TdC covers Spain and Portugal only.
+  Do not call TdC planners for an out-of-coverage destination. An
+  empty search is a valid no-match result, not permission to invent
+  an ID. Within coverage, refine an ambiguous query only when useful
+  and within limits; otherwise report the missing match.
+- **Planner arguments.** For `plan_trip`, send `depart_after` or
+  `arrive_by`, never both in the same call. Choose the appropriate
+  constraint and check the other separately; do not silently relax
+  either. Use `prefer_hidden` only with `plan_candidates` (or its
+  runtime equivalent) or `plan_suggest` if advertised by the schema,
+  never with `castles_within_reach`. Do not transfer arguments
+  between tools.
+- **Save only server-issued references or candidates.** When the
+  traveller requests a save, use `save_plan` with the exact returned
+  `draft_plan_id` and `option` for a `plan_destination_day` result.
+  A `plan_trip` result is not a saveable candidate: for a supported
+  castle route, use `build_route` first with resolved IDs and
+  constraints, then save its returned candidate unchanged. For
+  `plan_candidates`, likewise use the returned candidate unchanged.
+  Never construct a candidate from journey legs or guess nested
+  fields. Use only inputs supported by the current schema; if a
+  compatible result is unavailable, give the route in the chat.
+  Ask before saving, and obtain approval before any charge.
 - **Privacy.** Send only supported fields. Never send full
   transcripts, names, emails, exact home addresses, passport
   or payment data, cookies or credentials. Never display or
@@ -388,8 +417,9 @@ information and explain.
 
 ## 11. Error handling (summary)
 
-- **Invalid input:** read the schema, correct only the invalid
-  fields.
+- **Invalid input:** read the current schema, resolve unknown IDs with
+  `search_places`, and correct only known invalid fields. Do not retry
+  guesses or reconstruct undocumented save candidates.
 - **Unsupported task:** explain the supported scope, evaluate
   alternatives.
 - **Authorization error:** check connection and permissions;

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 - Agent Plugin 1.0.4 / Agent Skill 1.2.3
+
+- Resolve castle and station IDs from actual search results, distinguish empty results and geographic scope, and use only supported planner arguments.
+- Document save-by-reference for destination days, and the route-builder handoff for journeys; keep server-issued candidates unchanged.
+- Clarify that credit offers are consent steps and Personal MCP charges through the confirmation tool only.
+- Add synthetic input and save regression scenarios and offline documentation guards. No change to hosted service, MCP schemas, quotas or authorization. Live client acceptance remains separate.
+
 ## 2026-12-23 - Agent Plugin 1.0.3 / Agent Skill 1.2.2
 
 - Improve early matching and inspection of an already authorized connector; distinguish host-level discovery from tool discovery and execution.

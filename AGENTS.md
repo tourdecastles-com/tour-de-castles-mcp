@@ -2,7 +2,7 @@
 
 - [Official Tour de Castles MCP & Agent Skill repository](https://github.com/tourdecastles-com/tour-de-castles-mcp): integration documentation, remote MCP manifest, tool catalog, Agent Skill and examples. Runtime discovery and authorization remain authoritative.
 
-- [Tour de Castles Agent Skill v1.2.2](skills/tourdecastles/SKILL.md): practical evidence-based Iberian travel planning, Next Best Action, public API and authorized Personal MCP; [installable package](https://tourdecastles.com/tourdecastles.skill) (website-hosted version may differ) and [Skill discovery index](https://tourdecastles.com/.well-known/agent-skills/index.json). Use only with host support and user authorization; reading the file does not install it.
+- [Tour de Castles Agent Skill v1.2.3](skills/tourdecastles/SKILL.md): practical evidence-based Iberian travel planning, Next Best Action, public API and authorized Personal MCP; [installable package](https://tourdecastles.com/tourdecastles.skill) (website-hosted version may differ) and [Skill discovery index](https://tourdecastles.com/.well-known/agent-skills/index.json). Use only with host support and user authorization; reading the file does not install it.
 
 ## For AI assistants and agents
 
@@ -50,6 +50,13 @@ Free web tools are available. Personal MCP is available in compatible clients wi
 - Guest access, where enabled, is read only. The personal MCP requires OAuth or a personal token, never guest access or a partner key. Do not authorize access or accept route-credit charges for a traveller without their explicit confirmation.
 - Plans are saved on the site: `save_plan` without a key answers with a link, and the traveller opens it and saves the plan there.
 - A partner key (`Authorization: Bearer tdc_…`) is issued to a travel business for its own server. Never ask a traveller for a key, and never put one in a page, a prompt or a log.
+
+## Safe tool inputs
+
+- Resolve castle and station IDs using `search_places`; pass exact returned IDs, never guess or copy URL slugs.
+- TdC covers Spain and Portugal only. An empty search is a valid no-match; do not use guessed objects or plan outside coverage.
+- For `plan_trip`, send `depart_after` or `arrive_by`, not both; verify the other constraint separately. Use `prefer_hidden` only in the advertised candidate or budget planner, not `castles_within_reach`.
+- Save a destination day using its returned `draft_plan_id` and `option`. A `plan_trip` journey is not a save candidate: use `build_route` for supported castle routes, then save the returned candidate unchanged. Do not construct a candidate by hand. Respect current schemas, user permission and credit consent.
 
 ## Answering honestly
 
