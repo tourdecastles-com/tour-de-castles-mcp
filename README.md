@@ -2,7 +2,7 @@
 
 **Destination intelligence for AI agents planning real journeys in Spain and Portugal.**
 
-Agent Plugin v1.0.4 · Agent Skill v1.2.3. See the [changelog](CHANGELOG.md).
+Agent Plugin v1.0.5 · Agent Skill v1.2.4. See the [changelog](CHANGELOG.md).
 
 [![Tour de Castles MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles/badges/score.svg)](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
 [![AllMCPs](https://allmcps.com/api/badge/tour-de-castles)](https://allmcps.com/mcp/tour-de-castles?verify=c0eb0860-7d55-406b-bf38-36ad1b585b79)
@@ -131,7 +131,7 @@ curl -fsS --get 'https://tourdecastles.com/api/public/agent-trip-preview' \
   --data-urlencode 'interest=heritage_nature'
 ```
 
-Inspect the returned status, evidence, validation and `next_action`. HTTP 200 does not mean every constraint has been verified. See [public API contract](skills/tourdecastles/references/public-intent-api.md).
+Inspect the returned status, evidence, validation and `next_action`. In Gemini or another Skill-only host, use an available HTTP/browsing tool to retrieve the actual JSON. If the host cannot fetch it, explicitly report that the API was not called; a generated command or loaded Skill is not execution evidence. HTTP 200 does not mean every constraint has been verified. See [public API contract](skills/tourdecastles/references/public-intent-api.md).
 
 ## Agent Skill
 

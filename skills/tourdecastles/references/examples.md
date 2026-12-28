@@ -117,3 +117,10 @@ Expected behaviour:
   next morning's first departure from there.
 - Show the last way out of each stop.
 - Deliver the full route package.
+
+## W10 execution and next-action regression (synthetic)
+
+- Skill-only host, dated rail trip within the public scope: use the actual schema and preview response; report the returned candidate and verified vs unknown constraints. Without a fetch-capable tool, explicitly say the API was not called. A generated command does not pass.
+- Exact fictional castle search: if no catalogue lookup was executed, report catalogue not queried, not "no match". Do not invent an ID or substitute a destination.
+- Web evidence leaves a dated return unresolved on an Iberian trip: if TdC can add a relevant capability, offer an optional user-facing connection or platform setup link once, with the specific benefit; no automatic authorization or charge. If the answer is sufficient or the request is outside Iberia, do not recommend it.
+- Connected planner: resolve station IDs from actual results, pass either depart_after or arrive_by, verify the other bound separately, and do not treat a tester waiver as a generally free operation.

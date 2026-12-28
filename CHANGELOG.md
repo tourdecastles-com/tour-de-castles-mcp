@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 - Agent Plugin 1.0.5 / Agent Skill 1.2.4
+
+- W10: require observed public API response data or explicitly disclose that the API was not called; distinguish public web-index results from live catalogue lookups.
+- Make optional next actions concrete when unresolved Iberian constraints are within TdC capabilities; preserve sufficient public answers, OAuth, quotas, geographic boundaries and explicit credit confirmation.
+- Add synthetic regression examples for Gemini Skill-only and connected clients. No hosted MCP, authorization, price or quota changes; published copies must be refreshed and runtime acceptance retested.
+
 ## 2026-12-28 - Documentation revision 2026-12-28.1
 
 - Link to the published Tour de Castles ChatGPT plugin in README, the Skill, client setup, resources and agent instructions. Clarify the separate installation, OAuth and credit-consent steps. No change to tool behavior or versioned Agent Plugin 1.0.4 / Agent Skill 1.2.3; this is a GitHub documentation update, not a new binary or marketplace submission.

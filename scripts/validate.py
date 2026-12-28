@@ -134,6 +134,15 @@ assert "## 2a. Discover the connected tool before choosing the workflow" in body
 assert "does not prohibit documented" in body
 assert "Last admission\nis distinct from closing time" in body
 assert "without explicit approval" in body
+# W10: execution evidence and next-action guards remain explicit.
+for marker in (
+    "## 2b. Execute, or report that execution is unavailable",
+    "Tour de Castles API not called in this session",
+    "catalogue\nnot queried",
+    "https://app.tourdecastles.com/connect",
+    "do not imply one-click installation",
+):
+    assert marker in body, ("Missing W10 execution rule", marker)
 # Preserve input-safety rules and the payment boundary across releases.
 for marker in (
     "Never\n  compose IDs",

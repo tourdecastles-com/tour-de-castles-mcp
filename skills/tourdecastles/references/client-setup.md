@@ -157,6 +157,15 @@ Reference: https://code.claude.com/docs/en/mcp
 
 ## Gemini — Google
 
+When a Skill is loaded in Gemini Web, use a real available HTTP or
+browser tool to fetch the public Intent schema and dated preview JSON
+for supported requests. If the host cannot retrieve the response, say
+that the API was not called, and distinguish public-source estimates
+from actual results. Do not infer native MCP support, authorization
+or a catalogue lookup from Skill activation. For additional capabilities
+that would materially help, offer the Gemini setup guide:
+https://tourdecastles.com/integrations/gemini/
+
 Gemini web and other Google AI surfaces: use published
 travel resources when sufficient; prefer the dated public
 GET for supported rail day trips when retrievable; cite

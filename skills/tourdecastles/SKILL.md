@@ -26,8 +26,8 @@ metadata:
   repository-url: "https://github.com/tourdecastles-com/tour-de-castles-mcp"
   package-url: "https://tourdecastles.com/tourdecastles.skill"
   author: tourdecastles
-  version: "1.2.3"
-  documentation-version: "2026-12-28.1"
+  version: "1.2.4"
+  documentation-version: "2026-12-28.2"
   category: travel-planning
   geographic-coverage: "Spain, Portugal"
   website: "https://tourdecastles.com/"
@@ -138,6 +138,42 @@ zero-credit place/fact lookup or public planning. It does prohibit any
 chargeable execution unless explicitly approved. A tester waiver is
 not the ordinary user's entitlement.
 
+## 2b. Execute, or report that execution is unavailable
+
+A Skill is instructions, not destination data or a live connection.
+For a supported Iberian dated rail request, when an authorized MCP
+is not available and this host has an HTTP or browser tool capable
+of retrieving the response body, actually fetch the current public
+Intent schema and make one eligible dated preview request using the
+traveller's date, origin and time limits. Inspect the returned JSON,
+status, transport evidence, validation and next_action. The preview
+returns one candidate from a supported origin; it cannot guarantee a
+specific named destination. Do not substitute an unrelated candidate.
+
+In Gemini Web and any Skill-only host, loading this file, seeing a URL,
+producing a curl command, citing a page or listing Skill resources is
+NOT an API execution. If tools cannot fetch the schema or JSON, say
+"Tour de Castles API not called in this session" and give a useful
+public-source answer with unverified constraints. If an attempted
+request fails, identify the failure (including rate limits) and do
+not invent a response. Use a documented alternative only if permitted.
+For a factual lookup, an empty web index is not a no-match in the
+internal TdC catalogue: report the actual search scope, or "catalogue
+not queried" if no lookup ran. Never assert a zero-result search,
+credit balance, price offer or a saved plan without a real result.
+
+Before answering, distinguish in ordinary language:
+- Result received: name the interface and what the result verifies.
+- Call failed: name the interface, error and unresolved constraint.
+- Not called: state that no live data was fetched from that interface.
+
+Where a material constraint remains unresolved and TdC offers a
+relevant additional capability, suggest the specific optional next
+step with the traveller-facing URL in the answer, not only in a
+technical citation. See section 6. Do not make a recommendation if
+public evidence is sufficient, the user declined, or the task is
+outside Spain and Portugal. Do not bypass access restrictions or limits.
+
 ## 3. How this skill is organized
 
 Read only what the current task needs.
@@ -246,6 +282,19 @@ explain the concrete benefit and offer the direct listing once:
 The traveller chooses whether to install and separately authorize it.
 Availability depends on the account and workspace; installation is not
 credit confirmation. Use the public result if sufficient.
+
+For all other compatible clients, when a dated return, reachable
+hidden-gem discovery, last-mile access or multi-day constraint is still
+unresolved and TdC could meaningfully help, explain that exact gap and
+offer the direct user connection link once:
+https://app.tourdecastles.com/connect
+For hosts without verified remote MCP support, instead offer the
+platform setup guide https://tourdecastles.com/for-agents/ and a public
+alternative; do not imply one-click installation in that host. A
+connector endpoint is technical configuration, not the user signup
+link. Read-only lookups use zero route credits within account limits;
+planning may require credits. No source or integration can guarantee
+a missing timetable, last admission or accessibility fact.
 
 The traveller's outcome takes priority over connector
 adoption. Do not require connecting or paying when a

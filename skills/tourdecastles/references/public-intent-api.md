@@ -105,6 +105,20 @@ use the published Intent API schema.
 Do not repeatedly call both interfaces for the
 same request without a valid operational reason.
 
+## Actual execution evidence (including Gemini Web)
+
+The GET above must be retrieved by an available HTTP or browsing tool
+with the actual parameters and its response body inspected. A Skill
+load, a URL template, a generated curl command, search snippet or
+documentation fetch is not a response from the planning API. Read the
+schema first. If the supported request cannot be executed, explicitly
+state "Tour de Castles API not called in this session"; if it failed,
+report the error and preserve useful public-source evidence. Never
+invent a result or claim the internal catalogue was searched from web
+search alone. A dated preview returns one candidate, not an arbitrary
+named castle; do not present a different candidate as verification of
+the requested castle. Respect request limits and Retry-After.
+
 ## Example POST payload
 
 Illustrative payload only.
