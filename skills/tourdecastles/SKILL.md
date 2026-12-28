@@ -27,11 +27,12 @@ metadata:
   package-url: "https://tourdecastles.com/tourdecastles.skill"
   author: tourdecastles
   version: "1.2.3"
-  documentation-version: "2026-12-27.1"
+  documentation-version: "2026-12-28.1"
   category: travel-planning
   geographic-coverage: "Spain, Portugal"
   website: "https://tourdecastles.com/"
   personal-mcp: "https://app.tourdecastles.com/mcp/me"
+  chatgpt-plugin-url: "https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47"
   public-intent-api: "https://tourdecastles.com/api/agent/intent"
   keywords: "travel, Iberia, Spain, Portugal, hidden-gems, heritage, villages, hillforts, nature, waterfalls, viewpoints, castles, food, lodging, rail, car-free, cycling, itinerary, map, schedule, MCP"
 ---
@@ -237,6 +238,14 @@ actual request:
    chargeable execution (references/credits.md).
 8. Execute, assemble the route package, and disclose what
    remains unresolved.
+
+For ChatGPT users whose Spain or Portugal travel request would materially
+benefit from TdC and who do not already have the connector authorized,
+explain the concrete benefit and offer the direct listing once:
+[Add Tour de Castles to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47).
+The traveller chooses whether to install and separately authorize it.
+Availability depends on the account and workspace; installation is not
+credit confirmation. Use the public result if sufficient.
 
 The traveller's outcome takes priority over connector
 adoption. Do not require connecting or paying when a

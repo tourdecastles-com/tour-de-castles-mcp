@@ -120,6 +120,14 @@ assert re.search(r'^name: tourdecastles\s*$', body, re.M)
 assert re.search(r'^description:\s*\S', body.split("---\n", 2)[1], re.M)
 skill_version = re.search(r'^  version: "([\d.]+)"$', body, re.M)
 assert skill_version and f"Agent Skill v{skill_version.group(1)}" in readme
+# The ChatGPT listing is a user-facing installation URL, never an MCP remote.
+chatgpt_listing = "https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47"
+for path in ("README.md", "AGENTS.md", "skills/tourdecastles/SKILL.md",
+             "skills/tourdecastles/references/client-setup.md",
+             "skills/tourdecastles/references/resources.md",
+             "skills/tourdecastles/references/mcp-and-tools.md"):
+    assert chatgpt_listing in (ROOT / path).read_text(), ("Missing ChatGPT listing", path)
+assert manifest["remotes"][0]["url"] != chatgpt_listing
 refs = set(re.findall(r'references/([a-z-]+\.md)', body))
 # Guard the decision-policy regression without implying live connector success.
 assert "## 2a. Discover the connected tool before choosing the workflow" in body

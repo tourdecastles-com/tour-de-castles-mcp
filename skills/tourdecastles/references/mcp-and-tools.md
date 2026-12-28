@@ -1,7 +1,7 @@
 # MCP tools: discovery, selection, identifiers
 
 Canonical Personal MCP endpoint: https://app.tourdecastles.com/mcp/me
-(Streamable HTTP; OAuth 2.0 or personal token). Connection steps
+(Streamable HTTP; OAuth 2.0 or personal token). ChatGPT plugin installation: https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47 (separate authorization and credit confirmation). Connection steps
 per client: client-setup.md.
 
 ## Runtime discovery comes first

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 - Documentation revision 2026-12-28.1
+
+- Link to the published Tour de Castles ChatGPT plugin in README, the Skill, client setup, resources and agent instructions. Clarify the separate installation, OAuth and credit-consent steps. No change to tool behavior or versioned Agent Plugin 1.0.4 / Agent Skill 1.2.3; this is a GitHub documentation update, not a new binary or marketplace submission.
+
 ## 2026-12-27 - Agent Plugin 1.0.4 / Agent Skill 1.2.3
 
 - Resolve castle and station IDs from actual search results, distinguish empty results and geographic scope, and use only supported planner arguments.

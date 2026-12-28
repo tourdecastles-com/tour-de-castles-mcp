@@ -11,7 +11,7 @@ Agent Plugin v1.0.4 · Agent Skill v1.2.3. See the [changelog](CHANGELOG.md).
 <a href="https://toolradar.com/tools/tour-de-castles"><img src="https://toolradar.com/api/badge/tour-de-castles?type=review&amp;style=light&amp;shape=crest&amp;v=5" width="90" height="90" alt="Tour de Castles on Toolradar" /></a>
 <a href="https://www.aidirectori.es/ai-tools/tour-de-castles" target="_blank" rel="noopener noreferrer"><img src="https://cdn.aidirectori.es/ai-tools/badges/dark-mode.png" alt="AI Directories Badge" width="140" /></a>
 
-[Website](https://tourdecastles.com/) · [Connect your AI](https://tourdecastles.com/tools/byom/) · [Agent documentation](https://tourdecastles.com/for-agents/) · [Pricing](https://tourdecastles.com/pricing/) · [MCP directory listing](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
+[Add Tour de Castles to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47) · [Website](https://tourdecastles.com/) · [Connect your AI](https://tourdecastles.com/tools/byom/) · [Agent documentation](https://tourdecastles.com/for-agents/) · [Pricing](https://tourdecastles.com/pricing/) · [MCP directory listing](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
 
 Travel planning is a constraint satisfaction problem, not a list of attractions. A beautiful castle is not a useful recommendation if the last bus leaves before the visitor arrives. Tour de Castles connects destination knowledge with published transport schedules, walking access, opening-hour evidence and itinerary constraints, so an assistant can explain what works, what is estimated and what is unknown.
 
@@ -25,9 +25,18 @@ This is the official public distribution and integration repository. The hosted 
 | [Public Intent API](https://tourdecastles.com/api/agent/intent) | Bounded, dated rail day-trip candidate from Valencia, Madrid, Lisbon or Porto | No account; zero route credits; experimental |
 | [Personal MCP](https://tourdecastles.com/tools/byom/) | Richer discovery, dated journeys, route alternatives, multi-day itineraries, nearby services and saved plans | Compatible remote MCP client; user authorization; applicable limits |
 | [Agent Skill](skills/tourdecastles/SKILL.md) | Decision policy, evidence standards and tool selection | Skill-capable host; no automatic authorization |
-| Agent Plugin | Install the Skill and Personal MCP together | Perplexity Computer, Grok Build, or Cursor; authorize the connector separately |
+| [Add Tour de Castles to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47) | Discover lesser-known places and plan practical trips in Spain and Portugal inside ChatGPT | Supported ChatGPT account/workspace; user authorization and applicable limits |
+| Agent Plugin (GitHub import) | Install the Skill and Personal MCP together | Perplexity Computer, Grok Build, or Cursor; authorize the connector separately |
 
 The public planning interface currently supports one-day rail requests for tomorrow through 14 days ahead, in origin-local time. A public result can be partial. Personal MCP can add capabilities, not guarantee that missing evidence exists. Use the least-friction interface that meets the traveller's needs.
+
+## Quickstart: Tour de Castles in ChatGPT
+
+1. Open [Add Tour de Castles to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47).
+2. Add the plugin if it is available for your account and workspace. Complete the Tour de Castles sign-in and authorization flow when prompted.
+3. Enable Tour de Castles in a chat and ask for an Iberian trip, for example: find lesser-known heritage and nature places near Xàtiva with sources and public-transport access. Read-only place/fact lookups use zero route credits within account limits; do not approve route credits or save a plan without explicit consent.
+
+The ChatGPT listing is the recommended user-facing installation path for ChatGPT; it is not the GitHub import package or the technical MCP URL. Use the [ChatGPT setup guide](https://tourdecastles.com/integrations/chatgpt/) if the plugin is unavailable. Installing is not evidence that authorization or tool execution succeeded.
 
 ## Quickstart: Agent Plugin in Perplexity Computer
 
@@ -126,6 +135,7 @@ Inspect the returned status, evidence, validation and `next_action`. HTTP 200 do
 
 ## Agent Skill
 
+- [Add Tour de Castles to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47) (ChatGPT installation; separate authorization)
 - [Read SKILL.md](skills/tourdecastles/SKILL.md)
 - [Official installable package](https://tourdecastles.com/tourdecastles.skill)
 - [View the Tour de Castles Skill on Perplexity](https://www.perplexity.ai/plugins/skills/5aaadea0-d21c-4301-a687-18784e98d9cb)

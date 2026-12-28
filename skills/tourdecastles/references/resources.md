@@ -33,6 +33,7 @@ unless a published contract establishes one.
   https://tourdecastles.com/for-agents.json
 - Instructions: https://tourdecastles.com/AGENTS.md
 - Personal MCP: https://app.tourdecastles.com/mcp/me
+- ChatGPT plugin (user installation; authorization separate): https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47
 - Connect: https://app.tourdecastles.com/connect
 - Setup: https://tourdecastles.com/tools/byom/
 - Pricing: https://tourdecastles.com/pricing/
