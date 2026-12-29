@@ -69,6 +69,15 @@ To test the connector in Grok:
 
 For Grok Build, see the [plugin installation and publishing documentation](https://docs.grok.com/build/agents-window/plugins). The repository can be used for marketplace review; installing a package is separate from OAuth, runtime tool discovery, and marketplace approval. Personal MCP access is subject to account and plan limits. The plugin itself is free to install; the hosted service's pricing and consent rules remain unchanged.
 
+## Quickstart: manual Skills in Gemini Web and Grok Chat
+
+If your client exposes a Skills editor, use the compact host profile with its name, description and instructions:
+
+- [Gemini Web](docs/host-profiles/gemini-web.md) ([platform guide](https://tourdecastles.com/integrations/gemini/)).
+- [Grok Chat](docs/host-profiles/grok-chat.md) ([platform guide](https://tourdecastles.com/integrations/grok/)).
+
+These profiles are based on the canonical Skill and must be copied or updated manually. Automatic activation, compatible HTTP tools and remote MCP access depend on the host. A Skill is not an authenticated connection. The Grok Chat profile is distinct from the Grok Build plugin.
+
 ## Quickstart: Cursor (local plugin)
 
 The same repository also provides a Cursor-native [manifest](.cursor-plugin/plugin.json), a [remote HTTP configuration](mcp.cursor.json) and the existing [Agent Skill](skills/tourdecastles/SKILL.md). The native manifest explicitly selects the Cursor MCP configuration, leaving the portable `mcp.json` untouched. No separate Skill copy, local MCP process, token or API key is bundled.
