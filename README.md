@@ -1,5 +1,7 @@
 # Tour de Castles · MCP & Agent Skill
 
+![Tour de Castles MCP & Agent Skill — AI travel planning in Spain and Portugal](assets/tour-de-castles-mcp-cover.jpg)
+
 **Destination intelligence for AI agents planning real journeys in Spain and Portugal.**
 
 Agent Plugin v1.0.5 · Agent Skill v1.2.4. See the [changelog](CHANGELOG.md).
