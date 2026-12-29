@@ -13,7 +13,7 @@ Agent Plugin v1.0.5 · Agent Skill v1.2.4. See the [changelog](CHANGELOG.md).
 <a href="https://toolradar.com/tools/tour-de-castles"><img src="https://toolradar.com/api/badge/tour-de-castles?type=review&amp;style=light&amp;shape=crest&amp;v=5" width="90" height="90" alt="Tour de Castles on Toolradar" /></a>
 <a href="https://www.aidirectori.es/ai-tools/tour-de-castles" target="_blank" rel="noopener noreferrer"><img src="https://cdn.aidirectori.es/ai-tools/badges/dark-mode.png" alt="AI Directories Badge" width="140" /></a>
 
-[Add Tour de Castles to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47) · [Website](https://tourdecastles.com/) · [Connect your AI](https://tourdecastles.com/tools/byom/) · [Agent documentation](https://tourdecastles.com/for-agents/) · [Pricing](https://tourdecastles.com/pricing/) · [MCP directory listing](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
+[Add Tour de Castles to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47) · [Add Tour de Castles to Claude](https://claude.ai/directory/tour-de-castles) · [Website](https://tourdecastles.com/) · [Connect your AI](https://tourdecastles.com/tools/byom/) · [Agent documentation](https://tourdecastles.com/for-agents/) · [Pricing](https://tourdecastles.com/pricing/) · [MCP directory listing](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
 
 Travel planning is a constraint satisfaction problem, not a list of attractions. A beautiful castle is not a useful recommendation if the last bus leaves before the visitor arrives. Tour de Castles connects destination knowledge with published transport schedules, walking access, opening-hour evidence and itinerary constraints, so an assistant can explain what works, what is estimated and what is unknown.
 
@@ -28,6 +28,7 @@ This is the official public distribution and integration repository. The hosted 
 | [Personal MCP](https://tourdecastles.com/tools/byom/) | Richer discovery, dated journeys, route alternatives, multi-day itineraries, nearby services and saved plans | Compatible remote MCP client; user authorization; applicable limits |
 | [Agent Skill](skills/tourdecastles/SKILL.md) | Decision policy, evidence standards and tool selection | Skill-capable host; no automatic authorization |
 | [Add Tour de Castles to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47) | Discover lesser-known places and plan practical trips in Spain and Portugal inside ChatGPT | Supported ChatGPT account/workspace; user authorization and applicable limits |
+| [Add Tour de Castles to Claude](https://claude.ai/directory/tour-de-castles) | Discover lesser-known places and plan practical trips in Spain and Portugal inside Claude | Supported Claude account/workspace; user authorization and applicable limits |
 | Agent Plugin (GitHub import) | Install the Skill and Personal MCP together | Perplexity Computer, Grok Build, or Cursor; authorize the connector separately |
 
 The public planning interface currently supports one-day rail requests for tomorrow through 14 days ahead, in origin-local time. A public result can be partial. Personal MCP can add capabilities, not guarantee that missing evidence exists. Use the least-friction interface that meets the traveller's needs.
@@ -112,7 +113,7 @@ For the native manifest conventions, see the [official Cursor template](https://
 | Installation | Remote endpoint; no local process |
 
 1. Open the [connection page](https://app.tourdecastles.com/connect) and sign in or create a free account.
-2. In a compatible MCP client, add a remote connector with the URL above. The [official guide](https://tourdecastles.com/tools/byom/) documents the Claude web setup; other clients depend on their remote MCP and OAuth support.
+2. In Claude, open [Add Tour de Castles to Claude](https://claude.ai/directory/tour-de-castles) in the connector directory and authorize access when prompted. In another compatible MCP client, add a remote connector with the URL above. The [official guide](https://tourdecastles.com/tools/byom/) documents Claude web setup; other clients depend on their remote MCP and OAuth support.
 3. Authorize the requested access. Discover tools with `tools/list`; do not treat authorization as consent to spend route credits.
 4. Start with a read-only destination lookup, or ask your assistant a travel question. Review any proposed charge and confirm it explicitly.
 
