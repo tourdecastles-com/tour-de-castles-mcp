@@ -21,7 +21,7 @@ skillevaluator --version
 skillevaluator doctor --tier 1
 ```
 
-Версии закреплены в requirements.txt. Транзитивные пакеты пока не lock-файл; для повторения сохраните `pip freeze`, версии сканеров и OS. SkillEvaluator 1.5.0 автоматически управляет Gitleaks при наличии доступных артефактов. Bandit устанавливается вместе с ним. Semgrep опционален. Если сканер не установлен/не сработал, это INCOMPLETE, не PASS. Не добавлять API-ключ в репозиторий или .env внутри Skill.
+Версии закреплены в requirements.txt. Транзитивные пакеты пока не lock-файл; для повторения сохраните `pip freeze`, версии сканеров и OS. SkillEvaluator 1.5.0 автоматически управляет Gitleaks при наличии доступных артефактов. Bandit устанавливается вместе с ним. Semgrep опционален. Если сканер не установлен/не сработал, это INCOMPLETE, не PASS. Не добавлять API-ключ в репозиторий или локальный файл секретов внутри Skill.
 
 ## 3. Быстрые проверки, без LLM и Docker
 ```bash
@@ -120,3 +120,7 @@ python scripts/score_eval.py ../reviewed-observations.jsonl > ../tdc-metrics.jso
 Проверять настоящие calls/результаты по видимому trace и серверным логам, не по самоотчётам. На Dev — специальный аккаунт, текущие квоты, отсутствие credits/saves, permission Misha. Не использовать production для серии повторов. В Sheets оставлять original prompt, model/mode, версия Skill/contract, timestamps, state, first answer before audit, verified URL. Дублированные OAuth и tester traffic не считать реальным traction.
 
 Официальные источники: [release v1.5.0](https://github.com/NVIDIA/SkillEvaluator/releases/tag/v1.5.0), [Tier 1](https://docs.nvidia.com/skills/skillevaluator/tier1-reference), [dataset](https://docs.nvidia.com/skills/skillevaluator/eval-datasets), [live evaluation](https://docs.nvidia.com/skills/skillevaluator/tier3-live-evaluation), [bundle evaluation](https://docs.nvidia.com/skills/skillevaluator/bundle-evaluation), [MCP fixtures](https://docs.nvidia.com/skills/skillevaluator/mcp-servers).
+
+## 10. Экспорт агрегатов в CRM
+
+`python scripts/export_crm_eval.py ../tdc-static` формирует JSON версии 1 из отчётов нового пустого каталога static; проверяет хеши входных файлов. С опцией `--observations ../reviewed-observations.jsonl` добавляются агрегированные когорты лабораторных тестов; без неё метрики поведения не измерены. Перед передачей проверить версии, дату, scope, числители, знаменатели и неизвестные значения. В CRM импортируется только агрегированный snapshot через PR в `workers/crm-engine/src/agentEvalSnapshot.json`, не сырые ответы, чаты, персональные идентификаторы или логи. Не использовать этот snapshot как production funnel.

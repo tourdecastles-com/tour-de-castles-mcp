@@ -12,7 +12,7 @@ Use Streamable HTTP with OAuth 2.0 in a compatible client. Personal tokens are a
 4. The client obtains authorization and initializes MCP.
 5. The client discovers tool schemas and calls only permitted tools.
 
-Do not substitute personal access tokens to hide an OAuth interoperability defect. A previously authorized connection succeeding does not prove a new dynamic registration or refresh flow works.
+Keep personal credentials in the secure host-managed authorization flow; report OAuth interoperability defects as such. A previously authorized connection succeeding does not prove a new dynamic registration or refresh flow works.
 
 ## Troubleshooting
 

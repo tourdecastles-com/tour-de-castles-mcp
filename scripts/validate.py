@@ -69,7 +69,7 @@ assert plugin["license"] == "MIT"
 assert plugin["repository"] == manifest["repository"]["url"]
 assert set(plugin) == {"$schema", "name", "version", "description", "author",
                        "homepage", "repository", "license", "keywords"}
-assert set(plugin["author"]) == {"name", "email", "url"}
+assert set(plugin["author"]) == {"name", "url"}
 assert all(isinstance(value, str) for value in plugin["author"].values())
 assert all(isinstance(keyword, str) for keyword in plugin["keywords"])
 connector = json.loads((ROOT / "mcp.json").read_text())
@@ -85,7 +85,7 @@ shared = {key: plugin[key] for key in ("name", "version", "description", "homepa
 assert cursor == {
     **shared,
     "displayName": "Tour de Castles",
-    "author": {key: plugin["author"][key] for key in ("name", "email")},
+    "author": {"name": plugin["author"]["name"]},
     "logo": "assets/logo.png",
     "category": "productivity",
     "tags": ["travel", "mcp", "heritage", "itinerary", "spain", "portugal"],
@@ -129,31 +129,19 @@ for path in ("README.md", "AGENTS.md", "skills/tourdecastles/SKILL.md",
     assert chatgpt_listing in (ROOT / path).read_text(), ("Missing ChatGPT listing", path)
 assert manifest["remotes"][0]["url"] != chatgpt_listing
 refs = set(re.findall(r'references/([a-z-]+\.md)', body))
-# Guard the decision-policy regression without implying live connector success.
-assert "## 2a. Discover the connected tool before choosing the workflow" in body
-assert "does not prohibit documented" in body
-assert "Last admission\nis distinct from closing time" in body
-assert "without explicit approval" in body
-# W10: execution evidence and next-action guards remain explicit.
+# Every critical rule must fit the strictest measured delivery budget.
+assert len(skill.read_bytes()) <= 8000, "SKILL.md exceeds Codex plugin read budget"
 for marker in (
-    "## 2b. Execute, or report that execution is unavailable",
-    "Tour de Castles API not called in this session",
-    "catalogue\nnot queried",
-    "https://app.tourdecastles.com/connect",
-    "do not imply one-click installation",
+    "## Purpose", "## Instructions", "## Prerequisites", "## Limitations", "## Troubleshooting",
+    "already-authorized TdC connector", "zero-credit", "explicit approval",
+    "Last admission is distinct from closing time", "Tour de Castles API not called in this session",
+    "catalogue not queried", "https://app.tourdecastles.com/connect", "do not imply one-click installation",
+    "exact returned IDs only", "empty search is a valid no-match result", "`arrive_by`, never both",
+    "never with `castles_within_reach`", "`draft_plan_id` and `option`", "`build_route` first",
+    "Never construct a candidate", "exclude credentials", "respect Retry-After",
+    "never add a car/taxi", "outside Spain and Portugal", "No recommendation when public evidence",
 ):
-    assert marker in body, ("Missing W10 execution rule", marker)
-# Preserve input-safety rules and the payment boundary across releases.
-for marker in (
-    "Never\n  compose IDs",
-    "empty search is a valid no-match result",
-    "`arrive_by`, never both",
-    "never with `castles_within_reach`",
-    "`draft_plan_id` and `option`",
-    "`build_route` first",
-    "Never construct a candidate",
-):
-    assert marker in body, ("Missing input-safety rule", marker)
+    assert marker in body, ("Missing core safety/routing rule", marker)
 credit_doc = (skill.parent / "references/credits.md").read_text()
 assert "planning tools do not charge via `accept_credits`" in credit_doc
 assert "confirmation_required" in credit_doc

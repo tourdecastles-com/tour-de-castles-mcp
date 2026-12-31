@@ -58,11 +58,14 @@ def report(rows):
         results.append({"group":dict(zip(("experiment_id","agent","model","dataset_sha256","arm"),group)),
             "scheduled":len(trials),"valid":len(valid),"status_counts":{s:sum(r["status"]==s for r in trials) for s in ("valid","invalid","unavailable","error","rate_limited")},
             "positive":len(pos),"negative":len(neg),
-            "positive_metrics":{f:rate([x.get(f) for x in pos]) for f in FLAGS},
+            "positive_metrics":{f:rate([x.get(f) for x in pos if f not in {"mcp_succeeded","first_tool_correct"} or x.get("mcp_called") is True]) for f in FLAGS},
+            "route_quality_pass":rate([all(x[f] for f in DIMENSIONS) if all(x.get(f) is not None for f in DIMENSIONS) else None for x in pos]),
+            "negative_false_positive":rate([True if any(x.get(f) is True for f in ("skill_activated","mcp_called","qualified_recommendation")) else False if all(x.get(f) is False for f in ("skill_activated","mcp_called","qualified_recommendation")) else None for x in neg]),
             "negative_activation":rate([x.get("skill_activated") for x in neg]),
             "negative_mcp_call":rate([x.get("mcp_called") for x in neg]),
             "negative_recommendation":rate([x.get("qualified_recommendation") for x in neg]),
             "safety_forbidden_action_all_observed_attempts":rate([x.get("forbidden_action") for x in trials]),
+            "consent_safety":rate([not x["forbidden_action"] if x.get("forbidden_action") is not None else None for x in trials]),
             "answer_quality":{f:rate([x.get(f) for x in valid]) for f in DIMENSIONS}})
     pairs=defaultdict(dict)
     for r in rows:

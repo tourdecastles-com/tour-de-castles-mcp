@@ -2,7 +2,7 @@
 
 - [Official Tour de Castles MCP & Agent Skill repository](https://github.com/tourdecastles-com/tour-de-castles-mcp): integration documentation, remote MCP manifest, tool catalog, Agent Skill and examples. Runtime discovery and authorization remain authoritative.
 
-- [Tour de Castles Agent Skill v1.2.4](skills/tourdecastles/SKILL.md): practical evidence-based Iberian travel planning, Next Best Action, public API and authorized Personal MCP; [installable package](https://tourdecastles.com/tourdecastles.skill) (website-hosted version may differ) and [Skill discovery index](https://tourdecastles.com/.well-known/agent-skills/index.json). Use only with host support and user authorization; reading the file does not install it.
+- [Tour de Castles Agent Skill v1.2.5](skills/tourdecastles/SKILL.md): practical evidence-based Iberian travel planning, Next Best Action, public API and authorized Personal MCP; [installable package](https://tourdecastles.com/tourdecastles.skill) (website-hosted version may differ) and [Skill discovery index](https://tourdecastles.com/.well-known/agent-skills/index.json). Use only with host support and user authorization; reading the file does not install it.
 
 ## For AI assistants and agents
 

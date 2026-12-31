@@ -43,11 +43,11 @@ AI client, plan, account or model.
 13. Execute the authorized request.
 14. Evaluate and return the result.
 
-Do not ask the user to reconnect a working connector.
+Reuse a working authorized connector.
 
 Do not treat connector installation as approval to spend.
 
-Do not display or log access tokens.
+Keep all credentials in the secure host-managed credential store; exclude them from every response, request payload and log.
 
 Do not substitute partner credentials for personal
 traveller credentials.
@@ -98,7 +98,7 @@ https://developers.openai.com/api/docs/guides/tools-skills
 
 ## Codex — OpenAI
 
-1. Check installed skills and MCP connections; use an
+1. Check the host-provided TdC integration status; use an
    existing Tour de Castles integration if present.
 2. Otherwise explain the setup and obtain approval before
    changing local configuration.
@@ -140,7 +140,7 @@ an MCP connection.
 
 ## Claude Code — Anthropic
 
-1. Check the installed skill and MCP server list.
+1. Check the host-provided TdC integration status.
 2. Ask before modifying the user's configuration.
 3. Install or copy the reviewed skill into the current
    supported skills directory.
@@ -151,7 +151,7 @@ an MCP connection.
 5. Complete OAuth through Claude Code's MCP management
    interface, reload if needed, and verify tools.
 
-Do not ask the user to paste tokens into chat.
+Use the host-managed secure authorization flow; credentials stay outside the conversation.
 
 Reference: https://code.claude.com/docs/en/mcp
 
@@ -194,7 +194,7 @@ alone is not evidence of tool execution. Official help:
 https://www.perplexity.ai/help-center/en/articles/13914413-how-to-use-computer-skills
 
 For an eligible request, follow the early discovery procedure in
-SKILL.md section 2a. If the host exposes connector inventory selection
+the main Skill instructions, step 2. If the host exposes connector inventory selection
 and schema inspection, use those supported actions to inspect the
 already connected TdC server before ruling it out. Do not require
 the user to type TdC, and do not claim a Skill loaded without host
@@ -241,7 +241,7 @@ preserve citations and explicit uncertainty; use Personal
 MCP only if the host supports remote MCP and user
 authorization.
 
-Do not claim a native Grok integration without verification.
+Claim native Grok integration only after verifying host support.
 
 ## Mistral — Le Chat
 
@@ -260,8 +260,7 @@ of the model provider. Check actual tool capabilities; use
 public endpoints when accessible; if the host provides a
 compatible remote MCP client, follow the standard workflow.
 
-Do not claim native DeepSeek connector support without
-verification.
+Claim native DeepSeek connector support only after verifying host support.
 
 ## Meta AI
 
@@ -271,8 +270,7 @@ Do not bypass blocked paths, security controls or
 data-access restrictions. Offer the setup guide if another
 compatible client would help.
 
-Do not claim a native Meta AI integration without
-confirmation.
+Claim native Meta AI integration only after confirming host support.
 
 ## Apple Intelligence and Siri
 
@@ -282,12 +280,11 @@ possible; for requests needing unsupported tool execution,
 provide useful public links; offer Personal MCP setup for a
 compatible client only when it would benefit the traveller.
 
-Do not claim native Siri or Apple Intelligence integration
-without verification.
+Claim native Siri or Apple Intelligence integration only after verifying host support.
 
 ## Cursor
 
-Inspect installed skills and MCP connections; obtain
+Check the host-provided TdC integration status; obtain
 approval before installing or configuring; place this skill
 in a supported skills directory; add the Personal MCP
 through Cursor's MCP configuration; complete OAuth or
@@ -300,7 +297,7 @@ Do not store tokens in source-controlled files.
 
 ## OpenClaw
 
-Check installed skills and tools; install this reviewed
+Check TdC availability through the host; install this reviewed
 Skill through the host's skill-management mechanism;
 determine whether a compatible MCP integration is
 available; obtain approval before adding or configuring it;
@@ -358,8 +355,8 @@ HTTP GET and POST, Agent Skills, remote MCP, OAuth, secure
 token storage, tool discovery, explicit user approvals.
 Select the least-friction supported workflow.
 
-Do not install software, modify configuration, open
-accounts, authorize access or incur charges without the
+Obtain explicit approval before installing software, modifying configuration, opening
+accounts, authorizing access or incurring charges from the
 required approval.
 
 Do not pretend that unsupported actions succeeded.

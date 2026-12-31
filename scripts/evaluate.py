@@ -70,6 +70,9 @@ def validate(s):
 
 def static(s,out):
     out.mkdir(parents=True,exist_ok=True)
+    # Bind exported report metadata to the tested inputs.
+    if any(out.iterdir()): raise SystemExit("Use a new empty static output directory")
+    manifest={"skillSha256":sha(ROOT/"skills/tourdecastles/SKILL.md"),"datasetSha256":sha(DATA/"evals.json"),"pluginSha256":sha(ROOT/"plugin.json")}
     # Continue after each failure, but retain failing exit status.
     steps=[
         ("quality",[s,"quality-check",ROOT/"skills/tourdecastles","-r","cli,json,markdown","-o",out/"quality"]),
@@ -81,6 +84,7 @@ def static(s,out):
     statuses={name:run(cmd) for name,cmd in steps}
     statuses["dataset"]=validate(s)
     (out/"exit-codes.json").write_text(json.dumps(statuses,indent=2)+"\n")
+    (out/"input-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     return int(any(statuses.values()))
 
 def main():

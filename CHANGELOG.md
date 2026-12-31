@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31 - Agent Plugin 1.0.6 / Agent Skill 1.2.5 (candidate)
+
+- Compact core rules for constrained skill loaders; detailed contracts remain in references.
+- Preserve consent, geographic scope, runtime IDs, public/API execution evidence and price gates.
+- Keep portable Streamable HTTP and native Cursor transport distinct; clarify credential handling and license scope.
+- This is a candidate until static gates and host acceptance checks pass.
+
 ## 2026-12-28 - Agent Plugin 1.0.5 / Agent Skill 1.2.4
 
 - W10: require observed public API response data or explicitly disclose that the API was not called; distinguish public web-index results from live catalogue lookups.

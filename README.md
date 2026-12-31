@@ -1,10 +1,12 @@
 # Tour de Castles · MCP & Agent Skill
 
-![Tour de Castles MCP & Agent Skill — AI travel planning in Spain and Portugal](assets/tour-de-castles-mcp-cover.jpg)
+![Tour de Castles MCP & Agent Skill — AI travel planning in Spain and Portugal](https://raw.githubusercontent.com/tourdecastles-com/tour-de-castles-mcp/365f6bea701bf8528b4a9292b1330cae86f26a40/assets/tour-de-castles-mcp-cover.jpg)
 
 **Destination intelligence for AI agents planning real journeys in Spain and Portugal.**
 
-Agent Plugin v1.0.5 · Agent Skill v1.2.4. See the [changelog](CHANGELOG.md).
+Agent Plugin v1.0.6 · Agent Skill v1.2.5. See the [changelog](CHANGELOG.md).
+
+[Host compatibility and native setup](docs/compatibility.md).
 
 [![Tour de Castles MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles/badges/score.svg)](https://glama.ai/mcp/connectors/com.tourdecastles.app/tour-de-castles)
 [![AllMCPs](https://allmcps.com/api/badge/tour-de-castles)](https://allmcps.com/mcp/tour-de-castles?verify=c0eb0860-7d55-406b-bf38-36ad1b585b79)
@@ -83,7 +85,7 @@ These profiles are based on the canonical Skill and must be copied or updated ma
 
 ## Quickstart: Cursor (local plugin)
 
-The same repository also provides a Cursor-native [manifest](.cursor-plugin/plugin.json), a [remote HTTP configuration](mcp.cursor.json) and the existing [Agent Skill](skills/tourdecastles/SKILL.md). The native manifest explicitly selects the Cursor MCP configuration, leaving the portable `mcp.json` untouched. No separate Skill copy, local MCP process, token or API key is bundled.
+The same repository also provides a Cursor-native [manifest](.cursor-plugin/plugin.json), a [remote HTTP configuration](mcp.cursor.json) and the existing [Agent Skill](skills/tourdecastles/SKILL.md). The native manifest selects the Cursor-specific configuration. The portable manifest is separate. The package contains instructions and configuration, not credentials or a local server.
 
 1. In a terminal on a machine with Cursor installed, clone the repository into the local plugin directory (choose a different folder if one already exists):
 
