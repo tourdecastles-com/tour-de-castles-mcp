@@ -103,3 +103,36 @@ jobs:
           path: ${{ runner.temp }}/tdc-eval
           if-no-files-found: warn
           retention-days: 30
+  tier1-distributions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r evals/requirements.txt
+      - name: Build complete host-specific installation candidates
+        run: python scripts/build_dist.py --out "${{ runner.temp }}/tdc-distributions"
+      - name: Native Tier 1 for both real installation archives
+        run: |
+          set +e
+          skillevaluator validate "${{ runner.temp }}/tdc-distributions/portable" --type plugin --tiers 1 --no-llm --no-probe-mcp -r cli,json,markdown -o "${{ runner.temp }}/tdc-portable-report"
+          portable=$?
+          skillevaluator validate "${{ runner.temp }}/tdc-distributions/cursor" --type plugin --tiers 1 --no-llm --no-probe-mcp -r cli,json,markdown -o "${{ runner.temp }}/tdc-cursor-report"
+          cursor=$?
+          set -e
+          test "$portable" = 0 && test "$cursor" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: tdc-host-distributions-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/tdc-distributions/*.zip
+            ${{ runner.temp }}/tdc-distributions/package-inventory.json
+            ${{ runner.temp }}/tdc-portable-report
+            ${{ runner.temp }}/tdc-cursor-report
+          if-no-files-found: warn
+          retention-days: 30
