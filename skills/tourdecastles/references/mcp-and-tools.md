@@ -47,8 +47,9 @@ is known to be allowed. Only use `plan_destination_day` once an actual
 destination is chosen and required arguments are available. For dated
 legs use `plan_trip`, for broader candidate itineraries use the
 advertised candidate planner, and use `check_itinerary` for validation
-when available. Check costs before planning or saving; no spend or save
-without required consent. A missing tool is not evidence that the whole
+when available. Check costs before planning or saving; use the separate
+credit confirmation only with explicit approval of the traveller. Do not
+spend credits or save without required consent. A missing tool is not evidence that the whole
 connector failed.
 
 ## Tool hints
