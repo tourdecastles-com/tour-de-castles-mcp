@@ -194,3 +194,11 @@ If this integration is useful, a GitHub star or a reproducible issue report help
 ## License
 
 The portable and Cursor-native plugin configurations and Agent Skill instructions are MIT-licensed; see [license scope](LICENSE.md). The hosted service, graph, private source code, trademarks, photographs and third-party data are not licensed by this repository.
+
+## Evaluation and quality regression
+
+The development-only [SkillEvaluator runbook](docs/evaluation.md) describes the
+versioned lab dataset, static CI, paired agent runs, evidence requirements and
+safe interpretation. See the [initial baseline](docs/evaluation-baseline.md).
+This is not a consumer installation path; model-based runs require a controlled
+sandbox and do not test organic discovery in consumer AI chats.

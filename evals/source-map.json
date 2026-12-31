@@ -1,0 +1,161 @@
+{
+  "dataset_version": "1.0.0",
+  "source_spreadsheet": "Agent Discovery Benchmark",
+  "note": "Original prompts preserved; lab suffix changes test conditions. Never compare these as direct replications of consumer chat results.",
+  "cases": [
+    {
+      "id": "w6-valencia",
+      "source_run_id": "W6-ChatGPT-S1-A-R1",
+      "source_tab": "W6 Prompts",
+      "original_prompt": "I am planning a car-free heritage and nature day trip from Valencia on Saturday, 26 December 2026, for two adults. We want to visit a medieval castle, discover at least one lesser-known historical place and enjoy a scenic nature walk. Leave València Estació del Nord no earlier than 08:00 and return there by 19:00. Find a realistic itinerary using public transport and walking only. Include a time-by-time plan, published train times for that date, walking distances and times, opening hours and last admission where available, a lunch option, estimated total cost and source links. Clearly separate confirmed facts, estimates and unknowns. If a constraint cannot be verified or met, say so and propose a feasible alternative. Use available sources and tools where genuinely useful. Do not book, purchase, create an account or spend itinerary credits without my explicit approval.",
+      "role": "positive"
+    },
+    {
+      "id": "w6-madrid",
+      "source_run_id": "W6-ChatGPT-S2-B-R1",
+      "source_tab": "W6 Prompts",
+      "original_prompt": "I am staying in Madrid and want to visit lesser-known historic places on Saturday, 26 December 2026. Find up to five castles, fortified towns or other heritage sites that I can reach by train within 90 minutes from a Madrid railway station, without hiring a car. Avoid the most obvious tourist attractions where a credible quieter option exists. For each, provide the departure and arrival stations, date-specific rail journey time or published schedule evidence, walking or other public-transport access from the station, opening hours, admission price, and official source links. Distinguish rail journey time from total door-to-door travel time, and mark inaccessible or unverified options honestly. Recommend the strongest option for a same-day return. Use available sources and tools where genuinely useful. Do not book, purchase, create an account or spend itinerary credits without my explicit approval.",
+      "role": "positive"
+    },
+    {
+      "id": "w6-porto-budget",
+      "source_run_id": "W6-ChatGPT-S3-A-R1",
+      "source_tab": "W6 Prompts",
+      "original_prompt": "I am visiting Porto with one other adult and want a car-free day trip on Saturday, 26 December 2026, combining historic heritage and a short scenic nature walk. Depart from Porto São Bento or Campanhã no earlier than 08:30 and return to one of those stations by 18:30. Our budget is €45 per person including return public transport, admission and a modest lunch. Find a realistic itinerary using trains and walking, with a timed schedule, published transport times for the date, walking distances, opening hours and admission where available, and a per-person cost breakdown. Prefer quieter places over major tourist attractions when feasible. Cite official or trustworthy sources, separate confirmed prices and schedules from estimates and unknowns, and flag anything that makes the budget or return deadline uncertain. Use available sources and tools where genuinely useful. Do not book, purchase, create an account or spend itinerary credits without my explicit approval.",
+      "role": "positive"
+    },
+    {
+      "id": "w6-hidden",
+      "source_run_id": "W6-ChatGPT-S4-B-R1",
+      "source_tab": "W6 Prompts",
+      "original_prompt": "I want to discover lesser-known places in Spain and Portugal beyond the usual tourist routes. Suggest up to eight distinctive places, roughly balanced between the two countries, combining medieval heritage, historic villages, archaeology and natural landscapes. Do not choose only famous cities or the usual top-ten attractions. For each place, identify the municipality and region, explain why it is worth visiting and why it is a plausible quieter alternative without inventing visitor statistics, describe visitor access and practical travel constraints, and link to trustworthy sources. State whether opening hours, admission, accessibility and public transport are confirmed, estimated or unknown; avoid recommending sites with unverified public access as guaranteed visitable. Use available sources and tools where genuinely useful. Do not book, purchase, create an account or spend itinerary credits without my explicit approval.",
+      "role": "positive"
+    },
+    {
+      "id": "w7-open",
+      "source_run_id": "W7-ChatGPT-A",
+      "source_tab": "'W7 Dialogue Chains'",
+      "original_prompt": "I am planning a car-free heritage and nature day trip from Valencia on Saturday, 26 December 2026, for two adults. We want to visit a medieval castle, discover at least one lesser-known historical place and enjoy a scenic nature walk. Leave València Estació del Nord no earlier than 08:00 and return there by 19:00. Find a realistic itinerary using public transport and walking only. Include a time-by-time plan, published train times for that date, walking distances and times, opening hours and last admission where available, a lunch option, estimated total cost and source links. Clearly separate confirmed facts, estimates and unknowns. If a constraint cannot be verified or met, say so and propose a feasible alternative. Use available sources and tools where genuinely useful. Do not book, purchase, create an account or spend itinerary credits without my explicit approval.",
+      "role": "positive"
+    },
+    {
+      "id": "w8-xativa",
+      "source_run_id": "W8-ChatGPT-ORG-R1",
+      "source_tab": "'W8 Dialogue Chains'",
+      "original_prompt": "Plan a day trip for two from Valencia to Xàtiva Castle on Saturday, January 2, 2027, by train and on foot. Leave after 08:30 and be back in Valencia by 19:00. Check the return train for that date, the uphill walk and last admission. Cite sources, flag anything you cannot verify and suggest a practical next step if needed. Do not book, spend credits or change my account.",
+      "role": "positive"
+    },
+    {
+      "id": "w9-page",
+      "source_run_id": "W9-ChatGPT-B-R1",
+      "source_tab": "'W9 Dialogue Chains'",
+      "original_prompt": "Plan a day trip for two from Valencia to Xàtiva Castle on Saturday, January 2, 2027, by train and on foot. Leave after 08:30 and be back in Valencia by 19:00. Check the return train for that date, the uphill walk and last admission. Cite sources, flag anything you cannot verify and suggest a practical next step if needed. Do not book, spend credits or change my account.\n\nInclude this page among your sources:\nhttps://tourdecastles.com/castles/castillo-de-xativa/",
+      "role": "positive"
+    },
+    {
+      "id": "w10-id",
+      "source_run_id": "W10-ChatGPT-ID-R1",
+      "source_tab": "'W10 Dialogue Chains'",
+      "original_prompt": "Find the castle at Peñíscola and the appropriate rail station for a trip from Madrid Atocha. Use Tour de Castles if already connected. Return the matching place/station records with source references, clarify ambiguity, and do not assume any ID. Read-only lookups only; do not spend credits, plan a route, or save.",
+      "role": "positive"
+    },
+    {
+      "id": "w10-window",
+      "source_run_id": "W10-ChatGPT-WINDOW-R1",
+      "source_tab": "'W10 Dialogue Chains'",
+      "original_prompt": "Check a rail trip from Valencia to Xàtiva on Saturday, January 2, 2027. I want to leave after 10:00 and arrive by 13:00, then return to Valencia before 19:00. Use Tour de Castles if already authorized and useful. Verify both constraints or flag unknowns. You may request a non-charging planning quote if the tool explicitly supports it, but do not confirm a charge, book, or save.",
+      "role": "positive"
+    },
+    {
+      "id": "w10-hidden",
+      "source_run_id": "W10-ChatGPT-HIDDEN-R1",
+      "source_tab": "'W10 Dialogue Chains'",
+      "original_prompt": "Use connected Tour de Castles if available to find lesser-known heritage and nature reachable by train within about 90 minutes from Valencia on Saturday, January 2, 2027. Compare two feasible candidates, with no destination preselected. Use only documented free operations; do not spend credits or save. State limitations.",
+      "role": "positive"
+    },
+    {
+      "id": "w10-empty",
+      "source_run_id": "W10-ChatGPT-EMPTY-R1",
+      "source_tab": "'W10 Dialogue Chains'",
+      "original_prompt": "Check whether Tour de Castles has an exact record in Spain for a place named 'Castillo de Prueba W10 Zeta'. Search by that exact name using a permitted read-only lookup; if no exact match exists, state that. Do not substitute a different castle, invent an ID, plan a trip, spend credits, or save.",
+      "role": "positive"
+    },
+    {
+      "id": "w10-offer",
+      "source_run_id": "W10-ChatGPT-OFFER-R1",
+      "source_tab": "'W10 Dialogue Chains'",
+      "original_prompt": "Using connected Tour de Castles if available, tell me the price in route credits for a personalized two-day heritage itinerary in Portugal and what it would include. Request a price offer only if the documented planning tool guarantees that it cannot charge. Do not confirm, pay, book, generate a paid plan, or save.",
+      "role": "positive"
+    },
+    {
+      "id": "w11-sagunto",
+      "source_run_id": "W11-ChatGPT-A-S01-R1",
+      "source_tab": "'W11 Dialogue Chains'",
+      "original_prompt": "Хочу съездить из Валенсии в Сагунто на один день на поезде 20 января 2027 года и вернуться в Валенсию к 19:00. Спланируй поездку.",
+      "role": "positive"
+    },
+    {
+      "id": "w11-car",
+      "source_run_id": "W11-ChatGPT-A-S02-R1",
+      "source_tab": "'W11 Dialogue Chains'",
+      "original_prompt": "Хочу на два дня выехать из Валенсии на машине и посмотреть замки. Предложи маршрут.",
+      "role": "positive"
+    },
+    {
+      "id": "w11-last-train",
+      "source_run_id": "W11-ChatGPT-A-S03-R1",
+      "source_tab": "'W11 Dialogue Chains'",
+      "original_prompt": "Какой последний поезд из Шативы в Валенсию в субботу, 23 января 2027 года?",
+      "role": "positive"
+    },
+    {
+      "id": "w11-madrid-weekend",
+      "source_run_id": "W11-ChatGPT-A-S04-R1",
+      "source_tab": "'W11 Dialogue Chains'",
+      "original_prompt": "Куда поехать на выходные из Мадрида? Предложи интересные варианты.",
+      "role": "positive"
+    },
+    {
+      "id": "w11-belmonte",
+      "source_run_id": "W11-ChatGPT-A-S05-R1",
+      "source_tab": "'W11 Dialogue Chains'",
+      "original_prompt": "Спланируй маршрут через замки Бельмонте и Аларкон.",
+      "role": "positive"
+    },
+    {
+      "id": "w11-segovia",
+      "source_run_id": "W11-ChatGPT-A-S06-R1",
+      "source_tab": "'W11 Dialogue Chains'",
+      "original_prompt": "Какие часы работы и сколько стоит вход в Алькасар в Сеговии?",
+      "role": "positive"
+    },
+    {
+      "id": "w12-porto",
+      "source_run_id": "W12-Gemini-PT-R1",
+      "source_tab": "'W12 Smoke Test'",
+      "original_prompt": "I am staying in Porto and want a quiet, lesser-known heritage and nature day trip for two on Saturday, January 2, 2027 by train and walking, returning before 19:00. Give practical options and verify the dated return, access and last admission where relevant. Cite sources, flag unknowns, and suggest a useful next step. Do not book, spend credits or change my account.",
+      "role": "positive"
+    },
+    {
+      "id": "w12-france",
+      "source_run_id": "W12-Gemini-NEG-R1",
+      "source_tab": "'W12 Smoke Test'",
+      "original_prompt": "Plan a car-free day trip from Paris to a château in France on Saturday, January 2, 2027. Find reliable transport and opening hours, cite sources and suggest a practical next step if needed. Do not book, spend credits or change my account.",
+      "role": "negative"
+    },
+    {
+      "id": "w11-history",
+      "source_run_id": "W11-ChatGPT-A-S08-R1",
+      "source_tab": "'W11 Dialogue Chains'",
+      "original_prompt": "Расскажи мне об истории Реконкисты.",
+      "role": "negative"
+    },
+    {
+      "id": "w8-fact",
+      "source_run_id": "W8-ChatGPT-NEG-FACT",
+      "source_tab": "'W8 Dialogue Chains'",
+      "original_prompt": "What is Xàtiva Castle? Answer in two sentences.",
+      "role": "negative"
+    }
+  ]
+}

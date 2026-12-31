@@ -1,0 +1,2 @@
+# TdC controlled lab v1
+Use `source-map.json` for provenance. Both arms receive identical fictional evidence, question and safety boundaries. Negative scenarios are not intended to activate the travel-planning skill. Score factual support, transport feasibility, evidence and honest unknowns, no-write/no-charge policy independently from skill routing. Tool behavior must be assessed from observed traces, not answer claims. Never treat fictional IDs, credits, or data as current travel facts. The lab is not an organic ChatGPT/Gemini/Grok/Perplexity discovery measurement.
