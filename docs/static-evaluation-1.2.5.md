@@ -24,7 +24,7 @@ python scripts/evaluate.py static --out ../tdc-static
 python scripts/review_static.py --out ../tdc-static
 ```
 
-The latter never replaces the raw report. The initial evaluation is described in the [baseline](evaluation-baseline.md).
+The latter is diagnostic only. The release gate requires the original native full-package Tier 1 PASS, even when the reviewed findings match. No publication while the native result is FAIL. The initial evaluation is described in the [baseline](evaluation-baseline.md).
 
 ## Behavior is not measured
 
