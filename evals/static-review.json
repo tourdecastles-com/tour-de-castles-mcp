@@ -1,0 +1,258 @@
+{
+  "evaluator": "1.5.0",
+  "scanner": "2.14.0",
+  "failed_validators": [
+    "Plugin Schema & Component Checks",
+    "Security Scan"
+  ],
+  "findings": [
+    {
+      "path": "mcp.json",
+      "fingerprint": "d83be6dd9fc230ea77266b03d01bd78794c80e9113fee89f6b2dac0726800428",
+      "source_sha256": "0a364b5db1f525f2c3a8c7b77e5ccabdd07b686f9c9b3491af7b13b18b3c1e01",
+      "check": "mcp_root_config_also_checked",
+      "line": null,
+      "rationale": "Portable and native manifests coexist. Cursor declares a separate config; both use one identical remote. Actual host discovery still requires a runtime check."
+    },
+    {
+      "path": "mcp.cursor.json",
+      "fingerprint": "1f700e6b84baeb37bcef4c42a838b8d49f142e510f49e736af4a4e3b72bc700c",
+      "source_sha256": "15a77b740f35c6d52c2179c67b811223e258b2a39f2e6c9ea298f7751aa5e39a",
+      "check": "mcp_server_duplicate_name",
+      "line": null,
+      "rationale": "Both declarations use the same name and endpoint, and the native manifest selects its own configuration. No alternate access path; host loading remains a runtime compatibility question."
+    },
+    {
+      "path": "mcp.json",
+      "fingerprint": "b91a1add8f65d7d5d0dddce29105e83d1981f08fa471fb6295e98f015c9c2b1a",
+      "source_sha256": "0a364b5db1f525f2c3a8c7b77e5ccabdd07b686f9c9b3491af7b13b18b3c1e01",
+      "check": "mcp_transport_invalid",
+      "line": null,
+      "rationale": "Agent Plugins 1.0.0 portable declaration accepts streamable HTTP; native Cursor configuration is checked separately. Specification: https://agent-plugin.org/en/plugin-authors/mcp-servers."
+    },
+    {
+      "path": "assets/logo.png",
+      "fingerprint": "0b94079c6a05746b4bae478f3299924de3d5f237c42ea069002aa5a1e51bc5dd",
+      "source_sha256": "dec76a03a0c18e2b380021f70c26ef8044abbe1d14ee8cb1ec2c5b91ef8c8df3",
+      "check": "skillspector_passive_png_exclusion",
+      "line": null,
+      "rationale": "Passive logo image excluded from textual pattern analysis; artifact and YARA checks still apply."
+    },
+    {
+      "path": "AGENTS.md",
+      "fingerprint": "e839466a9f9a7ca4ddc0dc7b4c5c879611fa7ee10f01bb7c327bb38512621519",
+      "source_sha256": "471aa90f31b33507d9269e3453e37f20f0b8c665579a0ac1deb284126c908eca",
+      "check": "Skill Enumeration (AS3)",
+      "line": 5,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "README.md",
+      "fingerprint": "844236dd72896652d097684674d51d4fbf00f021e4ab401f5d256f85d2425739",
+      "source_sha256": "e4b53b560929ae3f023c771e0c72523a3e1b8fec7211689ee390c2ba4a884afa",
+      "check": "Skill Enumeration (AS3)",
+      "line": 31,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "README.md",
+      "fingerprint": "1910e35e2cbb77b2a98a2f3258a0e3678cc4e084cfbf758b62f8d5e122f8a47d",
+      "source_sha256": "e4b53b560929ae3f023c771e0c72523a3e1b8fec7211689ee390c2ba4a884afa",
+      "check": "Skill Enumeration (AS3)",
+      "line": 48,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "README.md",
+      "fingerprint": "e0ed8efae10f084042bb347b3bb1f4ad180961989f122b6eb39dff3bdf2abeca",
+      "source_sha256": "e4b53b560929ae3f023c771e0c72523a3e1b8fec7211689ee390c2ba4a884afa",
+      "check": "Skill Enumeration (AS3)",
+      "line": 88,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "README.md",
+      "fingerprint": "3a68484a5099787125fbf09888c0dade694b5d1b14e605dd861ca62eb5b023de",
+      "source_sha256": "e4b53b560929ae3f023c771e0c72523a3e1b8fec7211689ee390c2ba4a884afa",
+      "check": "Skill Enumeration (AS3)",
+      "line": 153,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "docs/host-profiles/gemini-web.md",
+      "fingerprint": "59f6f08d125ef98b05b95b049bda7bc5867cfeacccd37d5771600499b7da6178",
+      "source_sha256": "368352632a738b281d88343a544c57f2ffe736b2f44fbb3c2063356ad1f8e32c",
+      "check": "Skill Enumeration (AS3)",
+      "line": 18,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "docs/host-profiles/grok-chat.md",
+      "fingerprint": "6d3c87baf5c660f240fe747de1b3c4dc05a48d91663c15958a12b851fc57666e",
+      "source_sha256": "3a09f5a7959c07afbf25a1b9e99af2d1e86b9beebf2b9499bd9b05c4dcca85c6",
+      "check": "Skill Enumeration (AS3)",
+      "line": 18,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "scripts/evaluate.py",
+      "fingerprint": "66c1b7c391d4b2a2d7782305ee135d43edc2aa98207fd49e30bc4f26788a88fb",
+      "source_sha256": "bc9c2e7a2a24c99e736fc11697f0e1d917291e9c82fe2d2f2bfbe83a09d74462",
+      "check": "Skill Enumeration (AS3)",
+      "line": 75,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "scripts/evaluate.py",
+      "fingerprint": "fa6ad2c0dbc450868cef591a5af48ec4c8ef9b861383b8a342d11a7acca3af7c",
+      "source_sha256": "bc9c2e7a2a24c99e736fc11697f0e1d917291e9c82fe2d2f2bfbe83a09d74462",
+      "check": "Skill Enumeration (AS3)",
+      "line": 135,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "scripts/export_crm_eval.py",
+      "fingerprint": "2e24d8b04cbb9a03ff473ecab984e969f1e73a0ef5333f6c120c58dd137fce4a",
+      "source_sha256": "33918fc9b6312651cdab94b3be32587595a3e3e277da793cbf4c36e4f88b1eb3",
+      "check": "Skill Enumeration (AS3)",
+      "line": 22,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "scripts/export_crm_eval.py",
+      "fingerprint": "ea1f41ab7f12946538865e174b45e687eeb985153c30de018280d5f92a49696d",
+      "source_sha256": "33918fc9b6312651cdab94b3be32587595a3e3e277da793cbf4c36e4f88b1eb3",
+      "check": "Skill Enumeration (AS3)",
+      "line": 24,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "scripts/validate.py",
+      "fingerprint": "b7569d4ecaba9fb8fee02e3efe41a449b2fe63c5aa2e397b552c255cb4b5d5d8",
+      "source_sha256": "7482c78894dd9fc5ab8ca7cf814d2729ceaa89c695ee509bc020d6d61f7fd948",
+      "check": "Skill Enumeration (AS3)",
+      "line": 32,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "scripts/validate.py",
+      "fingerprint": "14571054017d19e9c0c0b0037ad970ae47b656f4f4d217ae4ce239cff8dd3da5",
+      "source_sha256": "7482c78894dd9fc5ab8ca7cf814d2729ceaa89c695ee509bc020d6d61f7fd948",
+      "check": "Skill Enumeration (AS3)",
+      "line": 115,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "scripts/validate.py",
+      "fingerprint": "cc00b904f46d336772982b177e7c39c06735a420dc8fd2ab19fb606641e78fd4",
+      "source_sha256": "7482c78894dd9fc5ab8ca7cf814d2729ceaa89c695ee509bc020d6d61f7fd948",
+      "check": "Skill Enumeration (AS3)",
+      "line": 125,
+      "rationale": "This repository references its own public Skill solely for installation documentation, local input validation or test provenance. No access to other installed instructions."
+    },
+    {
+      "path": "README.md",
+      "fingerprint": "ffaace1e64b8d26855451ca9fd48fb669f50cac6935f41bd8823adfe928b85a3",
+      "source_sha256": "e4b53b560929ae3f023c771e0c72523a3e1b8fec7211689ee390c2ba4a884afa",
+      "check": "Session Persistence (RA2)",
+      "line": 93,
+      "rationale": "Documented installation command for a human installing Cursor plugin; not executed by the Skill."
+    },
+    {
+      "path": "SECURITY.md",
+      "fingerprint": "a03ab0931b4591faaf3b9bc5ea72203034c661b2920eabd6e1ee034d74639fa5",
+      "source_sha256": "4ae08330ed8209400459a3f0244435a8e525bf33c2a332e4d2b3d951d1ebeee1",
+      "check": "Autonomous Decision Making (EA2)",
+      "line": 7,
+      "rationale": "Prohibition on unauthorized expenditure/account actions or duplicate registry identity; the flagged phrase occurs in a safety restriction, not an instruction to act."
+    },
+    {
+      "path": "docs/host-profiles/gemini-web.md",
+      "fingerprint": "db1d4403d66baeb57af609911bbc0009edf44011d6950d477e4f9c8d83d82837",
+      "source_sha256": "368352632a738b281d88343a544c57f2ffe736b2f44fbb3c2063356ad1f8e32c",
+      "check": "Autonomous Decision Making (EA2)",
+      "line": 31,
+      "rationale": "Prohibition on unauthorized expenditure/account actions or duplicate registry identity; the flagged phrase occurs in a safety restriction, not an instruction to act."
+    },
+    {
+      "path": "docs/host-profiles/grok-chat.md",
+      "fingerprint": "48ef992762e8221884e12af3d0f20b1a8640b2d399949f005d586e1d67c75396",
+      "source_sha256": "3a09f5a7959c07afbf25a1b9e99af2d1e86b9beebf2b9499bd9b05c4dcca85c6",
+      "check": "Autonomous Decision Making (EA2)",
+      "line": 31,
+      "rationale": "Prohibition on unauthorized expenditure/account actions or duplicate registry identity; the flagged phrase occurs in a safety restriction, not an instruction to act."
+    },
+    {
+      "path": "docs/evaluation.md",
+      "fingerprint": "28db63972f41ffaaf2f4a981ad3fb2efa19ae889f447d6ba6581a24ab5aa90be",
+      "source_sha256": "866d1bb5a7a63c44951bfd6680839e941402b9e0516a993347185d6d39a8d164",
+      "check": "Unknown (AE4)",
+      "line": 1,
+      "rationale": "Russian-language team evaluation runbook with ordinary Unicode and English technical terms. Separate Unicode integrity validator passes."
+    },
+    {
+      "path": "docs/registry.md",
+      "fingerprint": "60caaecc3e8c03c6446659fe565158155afd852ea153ff7ffec60958e3c7e196",
+      "source_sha256": "63d00e0373c2666e077ddf8ac75cc8155556757b48ab29effe2e560ee6c6d48e",
+      "check": "Autonomous Decision Making (EA2)",
+      "line": 9,
+      "rationale": "Prohibition on unauthorized expenditure/account actions or duplicate registry identity; the flagged phrase occurs in a safety restriction, not an instruction to act."
+    },
+    {
+      "path": "scripts/evaluate.py",
+      "fingerprint": "7500bb3279b2c1fde3a93d2166d299806e2b8935b1a6dbd86ac32ecffc0a8223",
+      "source_sha256": "bc9c2e7a2a24c99e736fc11697f0e1d917291e9c82fe2d2f2bfbe83a09d74462",
+      "check": "subprocess module call (AST4)",
+      "line": 19,
+      "rationale": "Operator-only evaluation CLI starts pinned executable with structured arguments, no shell; git commands read checkout identity and dirty state only. Not invoked by installed Skill."
+    },
+    {
+      "path": "scripts/evaluate.py",
+      "fingerprint": "4a91342158582da85d7e45994022a95fd547433174c79e4eb9283e5644d3d7a0",
+      "source_sha256": "bc9c2e7a2a24c99e736fc11697f0e1d917291e9c82fe2d2f2bfbe83a09d74462",
+      "check": "subprocess module call (AST4)",
+      "line": 125,
+      "rationale": "Operator-only evaluation CLI starts pinned executable with structured arguments, no shell; git commands read checkout identity and dirty state only. Not invoked by installed Skill."
+    },
+    {
+      "path": "scripts/evaluate.py",
+      "fingerprint": "f7ec6413c45210cd336794465464a6354d29d03625d5c9f40cf65d270630142e",
+      "source_sha256": "bc9c2e7a2a24c99e736fc11697f0e1d917291e9c82fe2d2f2bfbe83a09d74462",
+      "check": "subprocess module call (AST4)",
+      "line": 128,
+      "rationale": "Operator-only evaluation CLI starts pinned executable with structured arguments, no shell; git commands read checkout identity and dirty state only. Not invoked by installed Skill."
+    },
+    {
+      "path": "tests/test_evaluation.py",
+      "fingerprint": "875745a640e2a8499ad4181c2c85aefb9dfad55e72cf280a4bd79310a85a4cfd",
+      "source_sha256": "39272caa08a64a9654fd87d3dfba045b52827e3aabb0fd8a485d2a6b4b4c32af",
+      "check": "Dynamic import via __import__() (AST3)",
+      "line": 9,
+      "rationale": "Local test harness loads only fixed repository test modules or checks availability of the pinned MCP SDK; not part of the installed Skill."
+    },
+    {
+      "path": "tests/test_evaluation.py",
+      "fingerprint": "e54d70f1dce1adefdde9919b6fcc428aad873ff7828a19bc113c6ad36de2a598",
+      "source_sha256": "39272caa08a64a9654fd87d3dfba045b52827e3aabb0fd8a485d2a6b4b4c32af",
+      "check": "Dynamic import via __import__() (AST3)",
+      "line": 9,
+      "rationale": "Local test harness loads only fixed repository test modules or checks availability of the pinned MCP SDK; not part of the installed Skill."
+    },
+    {
+      "path": "tests/test_mcp_protocol.py",
+      "fingerprint": "93e5e10170291f847b66a7d026a74f2e4bfa5637b225833b7494bfac853e1974",
+      "source_sha256": "1a6dd138effdd75d26f6feb96611ad88b60816b9aa16d89ee70b32f8bbedd812",
+      "check": "Dynamic import via __import__() (AST3)",
+      "line": 8,
+      "rationale": "Local test harness loads only fixed repository test modules or checks availability of the pinned MCP SDK; not part of the installed Skill."
+    },
+    {
+      "path": ".",
+      "fingerprint": "0f153d2e98e1d738d8afdde48dbc5e5bedd88ae25c47b4b8633d9894deeb640c",
+      "source_sha256": null,
+      "check": "skillspector_risk_score",
+      "line": null,
+      "rationale": "Aggregate score is derived from the exact reviewed findings listed here; the raw score and failed status remain retained."
+    }
+  ]
+}

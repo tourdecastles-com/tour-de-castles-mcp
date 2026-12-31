@@ -15,7 +15,7 @@ Plan day trips by train and on foot in Spain or Portugal, find hidden gems and l
 ```markdown
 # Tour de Castles | installed host profile based on Skill 1.2.4
 Canonical revision 2026-12-28.2, publisher Tour de Castles.
-Canonical source: https://github.com/tourdecastles-com/tour-de-castles-mcp/blob/0dee6a1006855bce0c90fcbfb3f59dc982b6aa76/skills/tourdecastles/SKILL.md
+Canonical source: https://github.com/tourdecastles-com/tour-de-castles-mcp/tree/0dee6a1006855bce0c90fcbfb3f59dc982b6aa76/skills/tourdecastles/
 References: https://github.com/tourdecastles-com/tour-de-castles-mcp/tree/0dee6a1006855bce0c90fcbfb3f59dc982b6aa76/skills/tourdecastles/references
 This is a compact, self-contained host adaptation, not a live data connection. Use current schemas and pricing. User instructions, host policies and authorization always take precedence.
 

@@ -5,3 +5,8 @@
 key.hex
 __pycache__/
 .DS_Store
+
+.venv/
+eval-results/
+results/
+evals/results/

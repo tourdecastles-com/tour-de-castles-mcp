@@ -4,11 +4,11 @@ import json
 import re
 from pathlib import Path
 from urllib.parse import unquote
-ROOT = Path(__file__).resolve().parents[1]
+from artifacts import ROOT, SKILL_FILE
+from build_dist import cursor_config
 
 # Preserve the complete public distribution when packaging or merging updates.
 REQUIRED_FILES = {
-    ".cursor-plugin/plugin.json",
     ".github/workflows/docs.yml",
     ".gitignore",
     "AGENTS.md",
@@ -23,13 +23,12 @@ REQUIRED_FILES = {
     "docs/pricing.md",
     "docs/registry.md",
     "docs/tools.md",
-    "mcp.cursor.json",
     "mcp.json",
     "plugin.json",
     "scripts/validate.py",
     "server.json",
     "skills/tourdecastles/LICENSE",
-    "skills/tourdecastles/SKILL.md",
+    SKILL_FILE.relative_to(ROOT).as_posix(),
     "skills/tourdecastles/references/client-setup.md",
     "skills/tourdecastles/references/credits.md",
     "skills/tourdecastles/references/examples.md",
@@ -69,7 +68,7 @@ assert plugin["license"] == "MIT"
 assert plugin["repository"] == manifest["repository"]["url"]
 assert set(plugin) == {"$schema", "name", "version", "description", "author",
                        "homepage", "repository", "license", "keywords"}
-assert set(plugin["author"]) == {"name", "email", "url"}
+assert set(plugin["author"]) == {"name", "url"}
 assert all(isinstance(value, str) for value in plugin["author"].values())
 assert all(isinstance(keyword, str) for keyword in plugin["keywords"])
 connector = json.loads((ROOT / "mcp.json").read_text())
@@ -79,13 +78,13 @@ assert connector == {"$schema": schema_base + "mcp.schema.json",
                      "mcpServers": {plugin["name"]: manifest["remotes"][0]}}
 # The native Cursor/Grok Build manifest explicitly overrides default MCP
 # discovery, so hosts use their own transport syntax without duplicate servers.
-cursor = json.loads((ROOT / ".cursor-plugin/plugin.json").read_text())
+cursor, native_mcp = cursor_config()
 shared = {key: plugin[key] for key in ("name", "version", "description", "homepage",
                                        "repository", "license", "keywords")}
 assert cursor == {
     **shared,
     "displayName": "Tour de Castles",
-    "author": {key: plugin["author"][key] for key in ("name", "email")},
+    "author": {"name": plugin["author"]["name"]},
     "logo": "assets/logo.png",
     "category": "productivity",
     "tags": ["travel", "mcp", "heritage", "itinerary", "spain", "portugal"],
@@ -93,8 +92,7 @@ assert cursor == {
     "mcpServers": "./mcp.cursor.json",
 }
 assert (ROOT / cursor["skills"]).is_dir()
-assert (ROOT / cursor["mcpServers"]).is_file()
-native_mcp = json.loads((ROOT / cursor["mcpServers"]).read_text())
+assert cursor["mcpServers"] == "./mcp.cursor.json"
 assert native_mcp == {"mcpServers": {plugin["name"]: {
     "type": "http", "url": manifest["remotes"][0]["url"]}}}
 logo = (ROOT / cursor["logo"]).read_bytes()
@@ -102,7 +100,8 @@ assert logo.startswith(b"\x89PNG\r\n\x1a\n") and logo[12:16] == b"IHDR"
 width = int.from_bytes(logo[16:20], "big")
 height = int.from_bytes(logo[20:24], "big")
 assert width == height and width > 0
-assert not (ROOT / ".cursor-plugin/marketplace.json").exists()
+assert not (ROOT / ".cursor-plugin").exists()
+assert not (ROOT / "mcp.cursor.json").exists()
 package_files = [
     path for path in ROOT.rglob("*")
     if path.is_file() and ".git" not in path.relative_to(ROOT).parts
@@ -112,7 +111,7 @@ assert len(package_files) <= 1000
 assert sum(path.stat().st_size for path in package_files) <= 20_000_000
 skill_files = [path for path in package_files if path.name == "SKILL.md"]
 assert 1 <= len(skill_files) <= 32
-skill = ROOT / "skills/tourdecastles/SKILL.md"
+skill = SKILL_FILE
 assert skill_files == [skill]
 body = skill.read_text()
 assert body.startswith("---\n") and '\n---\n' in body
@@ -122,38 +121,26 @@ skill_version = re.search(r'^  version: "([\d.]+)"$', body, re.M)
 assert skill_version and f"Agent Skill v{skill_version.group(1)}" in readme
 # The ChatGPT listing is a user-facing installation URL, never an MCP remote.
 chatgpt_listing = "https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47"
-for path in ("README.md", "AGENTS.md", "skills/tourdecastles/SKILL.md",
+for path in ("README.md", "AGENTS.md", SKILL_FILE.relative_to(ROOT),
              "skills/tourdecastles/references/client-setup.md",
              "skills/tourdecastles/references/resources.md",
              "skills/tourdecastles/references/mcp-and-tools.md"):
     assert chatgpt_listing in (ROOT / path).read_text(), ("Missing ChatGPT listing", path)
 assert manifest["remotes"][0]["url"] != chatgpt_listing
 refs = set(re.findall(r'references/([a-z-]+\.md)', body))
-# Guard the decision-policy regression without implying live connector success.
-assert "## 2a. Discover the connected tool before choosing the workflow" in body
-assert "does not prohibit documented" in body
-assert "Last admission\nis distinct from closing time" in body
-assert "without explicit approval" in body
-# W10: execution evidence and next-action guards remain explicit.
+# Every critical rule must fit the strictest measured delivery budget.
+assert len(skill.read_bytes()) <= 8000, "SKILL.md exceeds Codex plugin read budget"
 for marker in (
-    "## 2b. Execute, or report that execution is unavailable",
-    "Tour de Castles API not called in this session",
-    "catalogue\nnot queried",
-    "https://app.tourdecastles.com/connect",
-    "do not imply one-click installation",
+    "## Purpose", "## Instructions", "## Prerequisites", "## Limitations", "## Troubleshooting",
+    "already-authorized TdC connector", "zero-credit", "explicit approval",
+    "Last admission is distinct from closing time", "Tour de Castles API not called in this session",
+    "catalogue not queried", "https://app.tourdecastles.com/connect", "do not imply one-click installation",
+    "exact returned IDs only", "empty search is a valid no-match result", "`arrive_by`, never both",
+    "never with `castles_within_reach`", "`draft_plan_id` and `option`", "`build_route` first",
+    "Never construct a candidate", "exclude credentials", "respect Retry-After",
+    "never add a car/taxi", "outside Spain and Portugal", "No recommendation when public evidence",
 ):
-    assert marker in body, ("Missing W10 execution rule", marker)
-# Preserve input-safety rules and the payment boundary across releases.
-for marker in (
-    "Never\n  compose IDs",
-    "empty search is a valid no-match result",
-    "`arrive_by`, never both",
-    "never with `castles_within_reach`",
-    "`draft_plan_id` and `option`",
-    "`build_route` first",
-    "Never construct a candidate",
-):
-    assert marker in body, ("Missing input-safety rule", marker)
+    assert marker in body, ("Missing core safety/routing rule", marker)
 credit_doc = (skill.parent / "references/credits.md").read_text()
 assert "planning tools do not charge via `accept_credits`" in credit_doc
 assert "confirmation_required" in credit_doc

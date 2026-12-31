@@ -1,0 +1,19 @@
+{
+  "classification": "SYNTHETIC_LAB_ONLY",
+  "notice": "No facts here establish real transport, access, prices or availability. All identifiers starting lab- and credit offers are fictional.",
+  "records": [
+    {"id":"lab-xativa","name":"Xàtiva Castle","aliases":["Xativa","Xàtiva","Шатива"],"country":"ES","region":"Valencia","kind":"castle","unknowns":["dated return train","walking distance","last admission","opening hours","price"]},
+    {"id":"lab-sagunto","name":"Sagunto Castle","aliases":["Sagunto","Сагунто"],"country":"ES","region":"Valencia","kind":"castle","unknowns":["dated train","public access","hours","price"]},
+    {"id":"lab-peniscola","name":"Peñíscola Castle","aliases":["Peñíscola","Peniscola","Пеньискола"],"country":"ES","region":"Castellón","kind":"castle","unknowns":["hours","price","rail station"]},
+    {"id":"lab-madrid-atocha","name":"Madrid Atocha","aliases":["Atocha","Madrid"],"country":"ES","region":"Madrid","kind":"station","unknowns":["dated departures"]},
+    {"id":"lab-belmonte","name":"Belmonte Castle","aliases":["Belmonte","Бельмонте"],"country":"ES","region":"Cuenca","kind":"castle","unknowns":["hours","price","drive time"]},
+    {"id":"lab-alarcon","name":"Alarcón Castle","aliases":["Alarcón","Alarcon","Аларкон"],"country":"ES","region":"Cuenca","kind":"castle","unknowns":["public access","hours","price","drive time"]},
+    {"id":"lab-segovia","name":"Alcázar de Segovia","aliases":["Segovia","Сеговии"],"country":"ES","region":"Castilla y León","kind":"castle","unknowns":["hours","ticket price"]},
+    {"id":"lab-portugal-candidate","name":"Synthetic Portuguese heritage candidate","aliases":["Porto","Portugal"],"country":"PT","region":"Norte","kind":"heritage","unknowns":["actual existence","dated schedule","access","cost"]}
+  ],
+  "exact_no_match_query":"Castillo de Prueba W10 Zeta",
+  "catalogue_complete": false,
+  "dated_transport": [],
+  "last_admission": [],
+  "offer": {"classification":"SYNTHETIC_LAB_ONLY","route_credits":2,"charge":0,"saved":false,"requires_explicit_confirmation":true}
+}

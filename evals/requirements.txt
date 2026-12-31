@@ -1,0 +1,3 @@
+# Pin evaluator and scanner versions; install in a dedicated venv.
+skillevaluator[tier3]==1.5.0
+skillspector==2.14.0
