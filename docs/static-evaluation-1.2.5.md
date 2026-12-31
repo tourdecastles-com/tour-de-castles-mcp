@@ -1,0 +1,33 @@
+# TdC Skill 1.2.5: static evaluation note
+
+Date: 2026-12-31. Scope: free, offline analysis of the compact candidate and its repository with NVIDIA SkillEvaluator 1.5.0 and SkillSpector 2.14.0. No model or production tool requests were made.
+
+| Measurement | 1.2.4 | 1.2.5 |
+| --- | ---: | ---: |
+| Main instruction file, UTF-8 bytes | 25,908 | 7,951 |
+| Static quality score | 89.8 | 100 |
+| Standalone target checks | see baseline report | 10/10 |
+| Standalone loader profiles | see baseline report | 7/7 |
+
+The new core fits the observed 8,000-byte Codex Agent Plugins budget. That is a static delivery check, not evidence that a consumer assistant activated or followed it. The bundled plugin has only partial harness coverage; OpenClaw is degraded and OpenCode and Pi have other native package formats. Use the standalone Skill where a host supports it.
+
+## Raw repository findings
+
+The raw full repository result still fails two validators: the mixed portable/native remote declaration and a 74/100 aggregate scanner score. Both native and portable configurations specify the same authorized remote. There are no individual High security patterns in the security result, and coverage is complete. These outputs and exit codes remain available as Actions artifacts. They are not represented as a native PASS.
+
+The separate reviewed gate compares every finding of the failed validators to the audit record in [static-review.json](../evals/static-review.json), using the exact message, location, severity, rule and reviewed source digest. It rejects a changed source, new finding, incomplete scan, changed validator set, unexpected evaluator version or unreviewed serious finding. The audit is an engineering review, not certification or a claim that duplicate discovery cannot occur in a live host. The portable transport is defined by the [Agent Plugins specification](https://agent-plugin.org/en/plugin-authors/mcp-servers). No scanner threshold or policy is changed.
+
+To reproduce, install the pinned dependencies and follow the [evaluation runbook](evaluation.md), then run the static entrypoint in a new output directory outside the checkout. The raw exit status and reviewed gate status are intentionally separate:
+
+```sh
+python scripts/evaluate.py static --out ../tdc-static
+python scripts/review_static.py --out ../tdc-static
+```
+
+The latter never replaces the raw report. The initial evaluation is described in the [baseline](evaluation-baseline.md).
+
+## Behavior is not measured
+
+The 22-case lab is ready: 19 relevant cases, three negative controls, identical fixture exposure in the two Skill arms, two repeats, 88 agent trials per host (44 pairs), 176 trials for one version across the two hosts. Comparing two full versions with independent matched runs needs 352 trials, excluding smoke/setup/judging. There are no Tier 3 observations yet. Do not infer activation, MCP invocation, task quality, qualified recommendations, safety rates or lift from static scores. W13 consumer-client tests remain a separate cohort and must retain the actual first answers, client state and observed call evidence.
+
+Do not publish an effectiveness claim until the paired model experiment has been completed and reviewed. See the runbook for isolated execution, provider-side budget caps, scoring and aggregate export.
