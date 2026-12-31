@@ -6,7 +6,7 @@ Use the [official remote-only publishing quickstart](https://github.com/modelcon
 
 1. Verify the manifest schema against the publisher tool.
 2. Verify control of app.tourdecastles.com through supported [domain authentication](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/authentication.mdx#http-authentication). Keep the signing private key outside this repository.
-3. Use `mcp-publisher validate`, authenticate with the appropriate namespace, and publish after review. Do not publish a second identity merely to bypass verification.
+3. Use `mcp-publisher validate`, authenticate with the appropriate namespace, and publish after review. Keep a single verified registry identity.
 4. Verify the exact name via the [official registry API](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.tourdecastles.app%2Ftour-de-castles).
 5. Check the [GitHub MCP Registry](https://github.com/mcp) separately. Inclusion and synchronization are not guaranteed.
 

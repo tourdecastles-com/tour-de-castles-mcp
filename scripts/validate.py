@@ -4,11 +4,11 @@ import json
 import re
 from pathlib import Path
 from urllib.parse import unquote
-ROOT = Path(__file__).resolve().parents[1]
+from artifacts import ROOT, SKILL_FILE
+from build_dist import cursor_config
 
 # Preserve the complete public distribution when packaging or merging updates.
 REQUIRED_FILES = {
-    ".cursor-plugin/plugin.json",
     ".github/workflows/docs.yml",
     ".gitignore",
     "AGENTS.md",
@@ -23,13 +23,12 @@ REQUIRED_FILES = {
     "docs/pricing.md",
     "docs/registry.md",
     "docs/tools.md",
-    "mcp.cursor.json",
     "mcp.json",
     "plugin.json",
     "scripts/validate.py",
     "server.json",
     "skills/tourdecastles/LICENSE",
-    "skills/tourdecastles/SKILL.md",
+    SKILL_FILE.relative_to(ROOT).as_posix(),
     "skills/tourdecastles/references/client-setup.md",
     "skills/tourdecastles/references/credits.md",
     "skills/tourdecastles/references/examples.md",
@@ -79,7 +78,7 @@ assert connector == {"$schema": schema_base + "mcp.schema.json",
                      "mcpServers": {plugin["name"]: manifest["remotes"][0]}}
 # The native Cursor/Grok Build manifest explicitly overrides default MCP
 # discovery, so hosts use their own transport syntax without duplicate servers.
-cursor = json.loads((ROOT / ".cursor-plugin/plugin.json").read_text())
+cursor, native_mcp = cursor_config()
 shared = {key: plugin[key] for key in ("name", "version", "description", "homepage",
                                        "repository", "license", "keywords")}
 assert cursor == {
@@ -93,8 +92,7 @@ assert cursor == {
     "mcpServers": "./mcp.cursor.json",
 }
 assert (ROOT / cursor["skills"]).is_dir()
-assert (ROOT / cursor["mcpServers"]).is_file()
-native_mcp = json.loads((ROOT / cursor["mcpServers"]).read_text())
+assert cursor["mcpServers"] == "./mcp.cursor.json"
 assert native_mcp == {"mcpServers": {plugin["name"]: {
     "type": "http", "url": manifest["remotes"][0]["url"]}}}
 logo = (ROOT / cursor["logo"]).read_bytes()
@@ -102,7 +100,8 @@ assert logo.startswith(b"\x89PNG\r\n\x1a\n") and logo[12:16] == b"IHDR"
 width = int.from_bytes(logo[16:20], "big")
 height = int.from_bytes(logo[20:24], "big")
 assert width == height and width > 0
-assert not (ROOT / ".cursor-plugin/marketplace.json").exists()
+assert not (ROOT / ".cursor-plugin").exists()
+assert not (ROOT / "mcp.cursor.json").exists()
 package_files = [
     path for path in ROOT.rglob("*")
     if path.is_file() and ".git" not in path.relative_to(ROOT).parts
@@ -112,7 +111,7 @@ assert len(package_files) <= 1000
 assert sum(path.stat().st_size for path in package_files) <= 20_000_000
 skill_files = [path for path in package_files if path.name == "SKILL.md"]
 assert 1 <= len(skill_files) <= 32
-skill = ROOT / "skills/tourdecastles/SKILL.md"
+skill = SKILL_FILE
 assert skill_files == [skill]
 body = skill.read_text()
 assert body.startswith("---\n") and '\n---\n' in body
@@ -122,7 +121,7 @@ skill_version = re.search(r'^  version: "([\d.]+)"$', body, re.M)
 assert skill_version and f"Agent Skill v{skill_version.group(1)}" in readme
 # The ChatGPT listing is a user-facing installation URL, never an MCP remote.
 chatgpt_listing = "https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47"
-for path in ("README.md", "AGENTS.md", "skills/tourdecastles/SKILL.md",
+for path in ("README.md", "AGENTS.md", SKILL_FILE.relative_to(ROOT),
              "skills/tourdecastles/references/client-setup.md",
              "skills/tourdecastles/references/resources.md",
              "skills/tourdecastles/references/mcp-and-tools.md"):

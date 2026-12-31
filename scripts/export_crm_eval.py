@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from score_eval import read_rows, report
 
-ROOT=Path(__file__).resolve().parents[1]
+from artifacts import ROOT, SKILL_FILE
 
 def export(reports, observations=None):
     quality=json.loads((reports/'quality/skillevaluator-quality.json').read_text())
@@ -19,9 +19,9 @@ def export(reports, observations=None):
     skill,plugin=raw('tier1-skill'),raw('tier1-plugin')
     sha=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     manifest=json.loads((reports/"input-manifest.json").read_text())
-    for key,path in (("skillSha256","skills/tourdecastles/SKILL.md"),("datasetSha256","evals/evals.json"),("pluginSha256","plugin.json")):
+    for key,path in (("skillSha256",SKILL_FILE.relative_to(ROOT)),("datasetSha256","evals/evals.json"),("pluginSha256","plugin.json")):
         if manifest[key]!=sha(ROOT/path):raise ValueError(f"Report is for a different {key}")
-    s=ROOT/'skills/tourdecastles/SKILL.md'
+    s=SKILL_FILE
     version=re.search(r'^  version: "([\d.]+)"$',s.read_text(),re.M).group(1)
     harness=json.loads((reports/'harness-skill.json').read_text())['harness_compatibility']
     profiles=next(iter(harness.values()))

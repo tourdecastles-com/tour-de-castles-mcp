@@ -1,15 +1,16 @@
 """Actual local stdio JSON-RPC client integration, no remote server."""
-import importlib.util
 import json
 from pathlib import Path
 import sys
 import unittest
 
-@unittest.skipUnless(importlib.util.find_spec("mcp"),"Install pinned Tier 3 extras for MCP SDK integration")
 class ProtocolTest(unittest.IsolatedAsyncioTestCase):
     async def test_stdio_fixture(self):
-        from mcp import ClientSession,StdioServerParameters
-        from mcp.client.stdio import stdio_client
+        try:
+            from mcp import ClientSession,StdioServerParameters
+            from mcp.client.stdio import stdio_client
+        except ImportError:
+            self.skipTest("Install pinned Tier 3 extras for MCP SDK integration")
         script=Path(__file__).resolve().parents[1]/"evals/files/mock_mcp.py"
         async with stdio_client(StdioServerParameters(command=sys.executable,args=[str(script)])) as (read,write):
             async with ClientSession(read,write) as session:

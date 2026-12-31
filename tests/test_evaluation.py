@@ -1,15 +1,16 @@
-import importlib.util
+import sys
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-def module(name,path):
-    spec=importlib.util.spec_from_file_location(name,ROOT/path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
-ev=module("evaluate","scripts/evaluate.py")
-score=module("score_eval","scripts/score_eval.py")
-mock=module("mock_mcp","evals/files/mock_mcp.py")
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "evals" / "files"))
+import evaluate as ev
+import score_eval as score
+import mock_mcp as mock
+from build_dist import build
 
 class EvalTests(unittest.TestCase):
     def setUp(self):mock.calls=0
@@ -32,6 +33,21 @@ class EvalTests(unittest.TestCase):
             self.assertFalse((bundle/"server.json").exists())
             self.assertFalse((bundle/".cursor-plugin").exists())
             self.assertFalse((bundle/"AGENTS.md").exists())
+    def test_distribution(self):
+        with tempfile.TemporaryDirectory() as d:
+            build(Path(d))
+            portable=Path(d)/"portable"
+            cursor=Path(d)/"cursor"
+            self.assertTrue((portable/"plugin.json").is_file())
+            self.assertFalse((portable/".cursor-plugin").exists())
+            self.assertFalse((cursor/"plugin.json").exists())
+            self.assertTrue((cursor/".cursor-plugin/plugin.json").is_file())
+            p=json.loads((portable/"mcp.json").read_text())["mcpServers"]["tour-de-castles"]
+            c=json.loads((cursor/"mcp.cursor.json").read_text())["mcpServers"]["tour-de-castles"]
+            self.assertEqual(p["url"],c["url"])
+            self.assertEqual((p["type"],c["type"]), ("streamable-http","http"))
+            self.assertEqual((portable/"skills/tourdecastles"/"SKILL.md").read_bytes(),
+                             (cursor/"skills/tourdecastles"/"SKILL.md").read_bytes())
     def test_mock(self):
         r=mock.call("search_places",{"query":"Xàtiva"});self.assertFalse(r["isError"])
         data=json.loads(r["content"][0]["text"]);self.assertEqual(data["results"][0]["id"],"lab-xativa")

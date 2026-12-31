@@ -28,10 +28,10 @@ This is the official public distribution and integration repository. The hosted 
 | [Public guides and tools](https://tourdecastles.com/tools/) | Inspiration, destination facts, maps | No account |
 | [Public Intent API](https://tourdecastles.com/api/agent/intent) | Bounded, dated rail day-trip candidate from Valencia, Madrid, Lisbon or Porto | No account; zero route credits; experimental |
 | [Personal MCP](https://tourdecastles.com/tools/byom/) | Richer discovery, dated journeys, route alternatives, multi-day itineraries, nearby services and saved plans | Compatible remote MCP client; user authorization; applicable limits |
-| [Agent Skill](skills/tourdecastles/SKILL.md) | Decision policy, evidence standards and tool selection | Skill-capable host; no automatic authorization |
+| [Agent Skill](skills/tourdecastles/) | Decision policy, evidence standards and tool selection | Skill-capable host; no automatic authorization |
 | [Add Tour de Castles to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47) | Discover lesser-known places and plan practical trips in Spain and Portugal inside ChatGPT | Supported ChatGPT account/workspace; user authorization and applicable limits |
 | [Add Tour de Castles to Claude](https://claude.ai/directory/tour-de-castles) | Discover lesser-known places and plan practical trips in Spain and Portugal inside Claude | Supported Claude account/workspace; user authorization and applicable limits |
-| Agent Plugin (GitHub import) | Install the Skill and Personal MCP together | Perplexity Computer, Grok Build, or Cursor; authorize the connector separately |
+| Agent Plugin (GitHub import) | Install the Skill and Personal MCP together | Perplexity Computer or Grok Build; Cursor uses the generated native package; authorize separately |
 
 The public planning interface currently supports one-day rail requests for tomorrow through 14 days ahead, in origin-local time. A public result can be partial. Personal MCP can add capabilities, not guarantee that missing evidence exists. Use the least-friction interface that meets the traveller's needs.
 
@@ -45,7 +45,7 @@ The ChatGPT listing is the recommended user-facing installation path for ChatGPT
 
 ## Quickstart: Agent Plugin in Perplexity Computer
 
-The public repository is also an importable Agent Plugin: [plugin.json](plugin.json) identifies the package, [mcp.json](mcp.json) declares the hosted remote MCP server, and the existing [Agent Skill](skills/tourdecastles/SKILL.md) and its nine references supply the travel-planning decision policy. There is no separate copy of the Skill to maintain.
+The public repository is also an importable Agent Plugin: [plugin.json](plugin.json) identifies the package, [mcp.json](mcp.json) declares the hosted remote MCP server, and the existing [Agent Skill](skills/tourdecastles/) and its nine references supply the travel-planning decision policy. There is no separate copy of the Skill to maintain.
 
 1. In Perplexity Computer, open **Plugins** in the sidebar.
 2. Select **Add custom** → **Import plugin from GitHub**.
@@ -85,14 +85,9 @@ These profiles are based on the canonical Skill and must be copied or updated ma
 
 ## Quickstart: Cursor (local plugin)
 
-The same repository also provides a Cursor-native [manifest](.cursor-plugin/plugin.json), a [remote HTTP configuration](mcp.cursor.json) and the existing [Agent Skill](skills/tourdecastles/SKILL.md). The native manifest selects the Cursor-specific configuration. The portable manifest is separate. The package contains instructions and configuration, not credentials or a local server.
+The GitHub root is a portable Agent Plugin. For Cursor, build the complete native distribution from the same manifest, connector and Skill. It is a distinct installable directory with the native HTTP transport and no portable manifest.
 
-1. In a terminal on a machine with Cursor installed, clone the repository into the local plugin directory (choose a different folder if one already exists):
-
-   ```sh
-   mkdir -p ~/.cursor/plugins/local
-   git clone https://github.com/tourdecastles-com/tour-de-castles-mcp.git ~/.cursor/plugins/local/tour-de-castles
-   ```
+1. Download the [Cursor-native plugin ZIP](https://tourdecastles.com/tourdecastles-cursor.zip) once the matching website release is available, or build it locally: clone this repository into a normal development directory and run `python3 scripts/build_dist.py --out ../tdc-distributions` with Python 3.12. Extract the archive or copy the generated `cursor/` directory, with all files intact, into the local plugin directory supported by your installed Cursor version. Follow the official local installation instructions. Do not install the portable repository root in Cursor.
 
 2. Reload the editor or restart it. Enable local plugin imports if your organization permits them. In Customize, confirm that one Tour de Castles Skill and one remote MCP server are discovered. Do not install a duplicate copy of the connector during this test.
 3. Connect the server via OAuth using your own Tour de Castles account. The production endpoint is `https://app.tourdecastles.com/mcp/me`; installation alone does not authorize access.
@@ -150,7 +145,7 @@ Inspect the returned status, evidence, validation and `next_action`. In Gemini o
 ## Agent Skill
 
 - [Add Tour de Castles to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47) (ChatGPT installation; separate authorization)
-- [Read SKILL.md](skills/tourdecastles/SKILL.md)
+- [Browse the complete Skill and references](skills/tourdecastles/)
 - [Official installable package](https://tourdecastles.com/tourdecastles.skill)
 - [View the Tour de Castles Skill on Perplexity](https://www.perplexity.ai/plugins/skills/5aaadea0-d21c-4301-a687-18784e98d9cb)
 - [Machine-readable skill index](https://tourdecastles.com/.well-known/agent-skills/index.json)
@@ -183,7 +178,7 @@ Free Explorer includes two one-time route credits per verified account; place an
 
 - [server.json](server.json): remote-only manifest for the Official MCP Registry; publication status is separate.
 - [plugin.json](plugin.json) and [mcp.json](mcp.json): portable Skill + remote MCP Agent Plugin.
-- [.cursor-plugin/plugin.json](.cursor-plugin/plugin.json) and [mcp.cursor.json](mcp.cursor.json): native Cursor/Grok Build plugin configuration using the same Skill and remote endpoint.
+- [Host package builder](scripts/build_dist.py): native Cursor distribution derived from the same Skill and remote endpoint; no second discoverable manifest at the portable root.
 - [AGENTS.md](AGENTS.md): published assistant guidance.
 - [Skill and references](skills/tourdecastles/): distribution snapshot.
 - [Security](SECURITY.md), [Contributing](CONTRIBUTING.md), [Changelog](CHANGELOG.md).

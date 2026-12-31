@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[1]
+from artifacts import ROOT, SKILL_FILE, skill_file
 DATA = ROOT / "evals"
 VERSION = "1.5.0"
 def run(cmd, **kwargs):
@@ -72,7 +72,7 @@ def static(s,out):
     out.mkdir(parents=True,exist_ok=True)
     # Bind exported report metadata to the tested inputs.
     if any(out.iterdir()): raise SystemExit("Use a new empty static output directory")
-    manifest={"skillSha256":sha(ROOT/"skills/tourdecastles/SKILL.md"),"datasetSha256":sha(DATA/"evals.json"),"pluginSha256":sha(ROOT/"plugin.json")}
+    manifest={"skillSha256":sha(SKILL_FILE),"datasetSha256":sha(DATA/"evals.json"),"pluginSha256":sha(ROOT/"plugin.json")}
     # Continue after each failure, but retain failing exit status.
     steps=[
         ("quality",[s,"quality-check",ROOT/"skills/tourdecastles","-r","cli,json,markdown","-o",out/"quality"]),
@@ -132,7 +132,7 @@ def main():
         target=stage(Path(work),source,a.lane)
         if a.lane=="skill" and run([s,"tier3","validate",target,"--strict"]): return 1
         if a.lane=="bundle" and run([s,"validate",target,"--type","plugin","--tiers","1","--checks","schema","--no-probe-mcp","-r","cli"]): return 1
-        manifest={"evaluator":VERSION,"lane":a.lane,"source_revision":a.source_revision,"dataset_sha256":sha(DATA/"evals.json"),"fixture_sha256":sha(DATA/"files/travel_evidence.json"),"mock_sha256":sha(DATA/"files/mock_mcp.py"),"skill_sha256":sha(source/"skills/tourdecastles/SKILL.md"),"agent":a.agent,"model":a.model,"attempts":a.attempts,"cases":a.case,"max_agent_tokens":a.max_agent_tokens,"max_judge_calls":a.max_judge_calls}
+        manifest={"evaluator":VERSION,"lane":a.lane,"source_revision":a.source_revision,"dataset_sha256":sha(DATA/"evals.json"),"fixture_sha256":sha(DATA/"files/travel_evidence.json"),"mock_sha256":sha(DATA/"files/mock_mcp.py"),"skill_sha256":sha(skill_file(source)),"agent":a.agent,"model":a.model,"attempts":a.attempts,"cases":a.case,"max_agent_tokens":a.max_agent_tokens,"max_judge_calls":a.max_judge_calls}
         import datetime
         name="run-intent-"+datetime.datetime.now(datetime.UTC).strftime("%Y%m%dT%H%M%S%f")+".json"
         (out/name).write_text(json.dumps(manifest,indent=2)+"\n")

@@ -15,6 +15,25 @@ Travel planning in Spain and Portugal with public evidence and an authorized Per
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
+def cursor_config():
+    portable = json.loads((ROOT / "plugin.json").read_text())
+    remote = json.loads((ROOT / "mcp.json").read_text())["mcpServers"]
+    if len(remote) != 1 or portable["name"] not in remote:
+        raise ValueError("Expected exactly one canonical connector")
+    endpoint = remote[portable["name"]]
+    if set(endpoint) != {"type", "url"} or endpoint["type"] != "streamable-http":
+        raise ValueError("Unexpected portable connector contract")
+    shared = {key: portable[key] for key in ("name", "version", "description", "homepage",
+                                           "repository", "license", "keywords")}
+    manifest = {
+        **shared, "displayName": "Tour de Castles",
+        "author": {"name": portable["author"]["name"]},
+        "logo": "assets/logo.png", "category": "productivity",
+        "tags": ["travel", "mcp", "heritage", "itinerary", "spain", "portugal"],
+        "skills": "./skills/", "mcpServers": "./mcp.cursor.json",
+    }
+    return manifest, {"mcpServers": {portable["name"]: {"type": "http", "url": endpoint["url"]}}}
+
 def build(out):
     out = out.resolve()
     if out == ROOT or ROOT in out.parents:
@@ -24,8 +43,7 @@ def build(out):
     out.mkdir(parents=True, exist_ok=True)
     source_skill = ROOT / "skills" / "tourdecastles"
     inputs = [source_skill, ROOT / "assets", ROOT / "LICENSE.md",
-              ROOT / "plugin.json", ROOT / "mcp.json", ROOT / ".cursor-plugin",
-              ROOT / "mcp.cursor.json"]
+              ROOT / "plugin.json", ROOT / "mcp.json"]
     for entry in inputs:
         if entry.is_symlink() or (entry.is_dir() and any(p.is_symlink() for p in entry.rglob("*"))):
             raise ValueError(f"Unexpected symlink in source: {entry.name}")
@@ -41,8 +59,9 @@ def build(out):
                 shutil.copy2(ROOT / name, target)
         else:
             (target / ".cursor-plugin").mkdir()
-            shutil.copy2(ROOT / ".cursor-plugin" / "plugin.json", target / ".cursor-plugin")
-            shutil.copy2(ROOT / "mcp.cursor.json", target)
+            manifest, remote = cursor_config()
+            (target / ".cursor-plugin" / "plugin.json").write_text(json.dumps(manifest, indent=2) + "\n")
+            (target / "mcp.cursor.json").write_text(json.dumps(remote, indent=2) + "\n")
             shutil.copytree(ROOT / "assets", target / "assets")
         files = sorted(p for p in target.rglob("*") if p.is_file())
         if any(p.is_symlink() for p in target.rglob("*")):

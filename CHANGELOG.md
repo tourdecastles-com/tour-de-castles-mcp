@@ -1,11 +1,11 @@
 # Changelog
 
-## 2026-12-31 - Agent Plugin 1.0.6 / Agent Skill 1.2.5 (candidate)
+## 2027-01-01 - Agent Plugin 1.0.6 / Agent Skill 1.2.5
 
 - Compact core rules for constrained skill loaders; detailed contracts remain in references.
 - Preserve consent, geographic scope, runtime IDs, public/API execution evidence and price gates.
-- Keep portable Streamable HTTP and native Cursor transport distinct; clarify credential handling and license scope.
-- This is a candidate until static gates and host acceptance checks pass.
+- Use one portable GitHub root; build a complete Cursor-native archive from the same canonical Skill, metadata and authorized remote.
+- Native static release gate remains mandatory for the full root and both installation artifacts. Host acceptance and runtime effectiveness are separate and untested.
 
 ## 2026-12-28 - Agent Plugin 1.0.5 / Agent Skill 1.2.4
 
