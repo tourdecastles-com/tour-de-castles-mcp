@@ -34,6 +34,11 @@ unless a published contract establishes one.
 - Instructions: https://tourdecastles.com/AGENTS.md
 - Personal MCP: https://app.tourdecastles.com/mcp/me
 - ChatGPT plugin (user installation; authorization separate): https://chatgpt.com/plugins/plugin_asdk_app_6b1462271fcc81918cd78e38ec9ccd47
+- Claude connector (user authorization separate): https://claude.ai/directory/tour-de-castles
+- Perplexity Skill (installation separate from MCP authorization): https://www.perplexity.ai/plugins/skills/5aaadea0-d21c-4301-a687-18784e98d9cb
+- Cursor native local plugin ZIP (not a Marketplace listing): https://tourdecastles.com/tourdecastles-cursor.zip
+- Grok and Grok Build setup: https://tourdecastles.com/integrations/grok/
+- Gemini setup (client-dependent MCP support): https://tourdecastles.com/integrations/gemini/
 - Connect: https://app.tourdecastles.com/connect
 - Setup: https://tourdecastles.com/tools/byom/
 - Pricing: https://tourdecastles.com/pricing/

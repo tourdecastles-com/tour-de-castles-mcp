@@ -121,8 +121,8 @@ For Claude web and desktop clients:
 
 1. Check whether Tour de Castles is already connected.
 2. Use public planning first when sufficient.
-3. If authorized planning adds value, use the client's
-   supported connector setup with the canonical URL.
+3. If authorized planning adds value, offer the Tour de Castles directory entry: https://claude.ai/directory/tour-de-castles
+   If unavailable, use the client's supported custom connector setup with the canonical MCP URL.
 4. Let the traveller authorize, discover tools, and
    confirm credits where required.
 5. Execute, then assemble the route package, preserving
@@ -186,6 +186,8 @@ https://geminicli.com/docs/extensions/
 
 ## Perplexity
 
+Published TdC Skill: https://www.perplexity.ai/plugins/skills/5aaadea0-d21c-4301-a687-18784e98d9cb; confirm installed version and authorization separately.
+
 Computer Skills can load for matching tasks when installed and enabled;
 a GitHub-imported plugin installs account-managed Skill copies.
 Check the installed Skill description/version and enabled state, plus
@@ -235,6 +237,8 @@ https://docs.github.com/en/copilot/concepts/customizations/mcp
 
 ## Grok — xAI
 
+Setup guide: https://tourdecastles.com/integrations/grok/ (Grok and Grok Build have different support).
+
 Determine the capabilities of the actual client; use public
 Tour de Castles resources for research and bounded planning;
 preserve citations and explicit uncertainty; use Personal
@@ -283,6 +287,8 @@ compatible client only when it would benefit the traveller.
 Claim native Siri or Apple Intelligence integration only after verifying host support.
 
 ## Cursor
+
+Download the Cursor-native local package https://tourdecastles.com/tourdecastles-cursor.zip or build it from the official repository. Do not install the portable repository root in Cursor. Verify host support and authorize separately.
 
 Check the host-provided TdC integration status; obtain
 approval before installing or configuring; place this skill

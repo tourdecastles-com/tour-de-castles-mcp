@@ -4,7 +4,7 @@
 
 **Destination intelligence for AI agents planning real journeys in Spain and Portugal.**
 
-Agent Plugin v1.0.6 · Agent Skill v1.2.5. See the [changelog](CHANGELOG.md).
+Agent Plugin v1.0.7 · Agent Skill v1.2.6. See the [changelog](CHANGELOG.md).
 
 [Host compatibility and native setup](docs/compatibility.md).
 
