@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tour-de-castles",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Find lesser-known castles, historic towns, villages and nature in Spain and Portugal; discover reachable places and plan practical car-free or multi-day journeys with sources, transport, opening hours and budgets. Includes the travel Skill and authorized Personal MCP; place and fact lookup uses zero route credits within limits, and chargeable planning requires explicit approval.",
   "author": {
     "name": "Tour de Castles",

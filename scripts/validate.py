@@ -126,7 +126,23 @@ for path in ("README.md", "AGENTS.md", SKILL_FILE.relative_to(ROOT),
              "skills/tourdecastles/references/resources.md",
              "skills/tourdecastles/references/mcp-and-tools.md"):
     assert chatgpt_listing in (ROOT / path).read_text(), ("Missing ChatGPT listing", path)
-assert manifest["remotes"][0]["url"] != chatgpt_listing
+claude_listing = "https://claude.ai/directory/tour-de-castles"
+for path in ("README.md", "AGENTS.md", SKILL_FILE.relative_to(ROOT),
+             "skills/tourdecastles/references/client-setup.md",
+             "skills/tourdecastles/references/resources.md",
+             "skills/tourdecastles/references/mcp-and-tools.md"):
+    assert claude_listing in (ROOT / path).read_text(), ("Missing Claude listing", path)
+assert f'  claude-connector-url: "{claude_listing}"' in body
+assert f'  chatgpt-plugin-url: "{chatgpt_listing}"' in body
+assert manifest["remotes"][0]["url"] not in (chatgpt_listing, claude_listing)
+# All advertised non-native installation paths are documented, not presumed available.
+for url in ("https://www.perplexity.ai/plugins/skills/5aaadea0-d21c-4301-a687-18784e98d9cb",
+            "https://tourdecastles.com/tourdecastles-cursor.zip",
+            "https://tourdecastles.com/integrations/grok/",
+            "https://tourdecastles.com/integrations/gemini/"):
+    for name in ("client-setup.md", "resources.md"):
+        assert url in (skill.parent / "references" / name).read_text(), (url, name)
+
 refs = set(re.findall(r'references/([a-z-]+\.md)', body))
 # Every critical rule must fit the strictest measured delivery budget.
 assert len(skill.read_bytes()) <= 8000, "SKILL.md exceeds Codex plugin read budget"

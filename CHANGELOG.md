@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01 - Agent Plugin 1.0.7 / Agent Skill 1.2.6
+
+- Remove artificial paragraph wrapping from the compact Skill, and add direct Claude and ChatGPT connection references with bounded, host-specific onboarding guidance.
+- Check Perplexity, Grok, Gemini and Cursor resources against supported client pathways; preserve authorization, credit consent, coverage and request limits.
+
 ## 2027-01-01 - Agent Plugin 1.0.6 / Agent Skill 1.2.5
 
 - Compact core rules for constrained skill loaders; detailed contracts remain in references.
